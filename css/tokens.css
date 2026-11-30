@@ -1,0 +1,11 @@
+﻿:root {
+  color-scheme: light;
+  --color-coffee: #7A4A2A;
+  --color-cream: #F6EFE6;
+  --color-graphite: #24211F;
+  --color-white: #FFFFFF;
+  --font-heading: "Unbounded", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --content-width: 72rem;
+  --page-gutter: 1rem;
+}
