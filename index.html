@@ -1,13 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Зерно 7 — кофейня и школа бариста</title>
-  <meta name="description" content="Кофейня, обжарка и школа бариста «Зерно 7».">
-  <meta property="og:title" content="Зерно 7 — кофейня и школа бариста">
-  <meta property="og:description" content="Кофейня, обжарка и школа бариста «Зерно 7».">
-  <meta property="og:image" content="img/og-home.jpg">
+  <title>Школа бариста «Зерно 7» — бариста за 5 занятий</title>
+  <meta name="description" content="Освойте профессию бариста за 5 занятий. Курсы, преподаватели и тест для выбора программы в школе «Зерно 7».">
+  <meta property="og:title" content="Школа бариста «Зерно 7» — бариста за 5 занятий">
+  <meta property="og:description" content="Освойте профессию бариста за 5 занятий. Курсы, преподаватели и тест для выбора программы.">
+  <meta property="og:image" content="img/og-main.jpg">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
 <body>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-brand" href="index.html" aria-label="Зерно 7 — главная">
+      <a class="site-brand" href="index.html" aria-label="Зерно 7 — главная" aria-current="page">
         Зерно 7
         <span class="site-brand__tagline">кофейня, обжарка и школа бариста</span>
       </a>
@@ -31,20 +31,83 @@
         <a href="contacts.html">Контакты</a>
       </nav>
       <div class="site-header__actions">
-        <a class="site-header__phone" href="tel:+79002070777" data-event="contact_click" data-contact-method="phone">+7 (900) 207-07-77</a>
-        <a class="button" href="contacts.html">Записаться</a>
+        <a class="site-header__phone" href="tel:+79002070777" data-event="contact_click" data-contact-type="phone">+7 (900) 207-07-77</a>
+        <a class="button" href="contacts.html" data-event="cta_click" data-button-name="header_enroll" data-page-section="header">Записаться</a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню">☰</button>
       </div>
     </div>
   </header>
-  <main id="main" class="container"></main>
+  <main id="main">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-section__inner">
+        <div class="hero-section__copy">
+          <p class="eyebrow">Школа бариста «Зерно 7»</p>
+          <h1 id="hero-title" data-hero-offer></h1>
+          <p>Освойте кофейные навыки на практике и выберите курс, который подходит именно вам.</p>
+          <p class="hero-section__note">Эспрессо (кофе, приготовленный под давлением) — основа многих напитков.</p>
+          <a class="button" href="contacts.html" data-event="cta_click" data-button-name="hero_trial" data-page-section="hero">Записаться на курс</a>
+        </div>
+        <img class="hero-section__image" src="img/hero.webp" alt="Бариста наливает молоко в чашку и рисует на кофе сердце">
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="courses-title">
+      <div class="container">
+        <h2 id="courses-title">Выберите курс</h2>
+        <div class="card-grid" data-course-list></div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--soft" aria-labelledby="quiz-title">
+      <div class="container quiz-container">
+        <h2 id="quiz-title">Какой курс вам подходит?</h2>
+        <p>Ответьте на четыре вопроса — и мы подскажем программу.</p>
+        <p class="quiz-progress" data-quiz-progress aria-live="polite"></p>
+        <div data-quiz-questions></div>
+        <div class="quiz-controls">
+          <button class="button button--outline" type="button" data-quiz-back>Назад</button>
+          <button class="button" type="button" data-quiz-next>Далее</button>
+        </div>
+        <div class="quiz-result card" data-quiz-result hidden aria-live="polite">
+          <h3></h3><p></p>
+          <a class="button" href="contacts.html" data-event="cta_click" data-button-name="quiz_enroll" data-page-section="quiz">Записаться на курс</a>
+          <button class="text-button" type="button" data-quiz-restart>Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="teachers-title">
+      <div class="container">
+        <h2 id="teachers-title">Ваши преподаватели</h2>
+        <div class="card-grid" data-teacher-list></div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--soft" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Фотографии класса</h2>
+        <div class="gallery-grid" data-gallery></div>
+      </div>
+    </section>
+
+    <section class="repeat-cta" aria-labelledby="repeat-title">
+      <div class="container repeat-cta__inner">
+        <h2 id="repeat-title">Готовы начать?</h2>
+        <a class="button button--light" href="contacts.html" data-event="cta_click" data-button-name="repeat_enroll" data-page-section="repeat_cta">Записаться</a>
+      </div>
+    </section>
+    <dialog class="gallery-dialog" data-gallery-dialog aria-label="Просмотр фотографии">
+      <button class="button gallery-dialog__close" type="button" data-gallery-close>Закрыть</button>
+      <img src="" alt="">
+    </dialog>
+  </main>
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <address>614 101, г. Новоозёрск, пр. Обжарщиков, д. 7</address>
       <nav class="site-footer__links" aria-label="Социальные сети и документы">
-        <a href="https://www.instagram.com/zerno7_coffee/" data-event="social_click" data-social-name="instagram">Instagram</a>
-        <a href="https://vk.com/zerno7_coffee" data-event="social_click" data-social-name="vk">ВКонтакте</a>
-        <a href="https://t.me/zerno7_coffee" data-event="social_click" data-social-name="telegram">Telegram</a>
+        <a href="https://www.instagram.com/zerno7_coffee/" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+        <a href="https://vk.com/zerno7_coffee" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+        <a href="https://t.me/zerno7_coffee" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
         <a href="privacy.html">Политика конфиденциальности</a>
       </nav>
     </div>
@@ -52,6 +115,7 @@
   <script src="js/data.js" defer></script>
   <script src="js/analytics.js" defer></script>
   <script src="js/common.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/gallery.js" defer></script>
 </body>
 </html>
-
