@@ -1,0 +1,315 @@
+/*
+ * components.css — повторяемые блоки: кнопки, карточка, шапка, подвал.
+ * Используется на всех страницах; стилей отдельных страниц здесь нет.
+ * Опирается на переменные из tokens.css.
+ */
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px; /* цель нажатия не меньше 44×44 px (требование ТЗ) */
+  min-width: 44px;
+  padding: 0.625rem var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn--primary {
+  background-color: var(--color-coffee);
+  color: var(--color-white); /* белый на кофейном: контраст 7,4 */
+}
+
+.btn--primary:hover {
+  background-color: var(--color-coffee-dark);
+  color: var(--color-white);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-coffee);
+  border-color: var(--color-coffee);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-coffee);
+  color: var(--color-white);
+}
+
+/* Недоступная кнопка (например, поток без мест) */
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Карточка ---------- */
+
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: 0 1px 2px rgba(36, 33, 31, 0.06);
+}
+
+.card__title {
+  margin-bottom: var(--space-2);
+}
+
+.card__text {
+  color: var(--color-body-text);
+}
+
+/* ---------- Шапка ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-cream);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+/* Логотип-ссылка на главную */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-graphite);
+  text-decoration: none;
+}
+
+.logo__mark {
+  width: 40px;
+  height: 40px;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.logo__tagline {
+  display: none; /* на узком экране подпись скрываем */
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* Кнопка-бургер для узкого экрана */
+.burger {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid var(--color-coffee);
+  border-radius: var(--radius-sm);
+}
+
+.burger__line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-coffee);
+}
+
+/* Меню: на телефоне это выпадающая панель, на компьютере — строка */
+.site-header__menu {
+  display: none;
+  flex-basis: 100%; /* на узком экране уезжает на вторую строку */
+  order: 3;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.site-header__menu.is-open {
+  display: flex;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-graphite);
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: var(--color-coffee);
+}
+
+.site-nav__link[aria-current="page"] {
+  color: var(--color-coffee);
+  text-decoration: underline;
+}
+
+.site-header__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.header-phone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--color-graphite);
+  text-decoration: none;
+}
+
+.header-phone__label {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+.header-phone__number {
+  font-weight: 600;
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-4);
+  background-color: var(--color-graphite);
+  color: var(--color-cream); /* на тёмном фоне текст сливочный (контраст) */
+}
+
+.site-footer a {
+  color: var(--color-cream);
+}
+
+.site-footer a:hover {
+  color: var(--color-white);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.site-footer__title {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  color: var(--color-cream);
+}
+
+.site-footer__text {
+  margin: 0 0 var(--space-2);
+}
+
+.site-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.site-social__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-cream);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.site-social__link:hover {
+  background-color: var(--color-cream);
+  color: var(--color-graphite);
+}
+
+.site-footer__bottom {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--fs-small);
+}
+
+/* ---------- Адаптив: от 768 px ---------- */
+
+@media (min-width: 768px) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .burger {
+    display: none;
+  }
+
+  .logo__tagline {
+    display: block;
+  }
+
+  /* На широком экране меню всегда видно и идёт в строку */
+  .site-header__menu,
+  .site-header__menu.is-open {
+    display: flex;
+    order: 0;
+    flex: 1;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    gap: var(--space-4);
+  }
+
+  .site-header__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

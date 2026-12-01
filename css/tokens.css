@@ -1,0 +1,47 @@
+/*
+ * tokens.css — фирменные переменные сайта «Зерно 7».
+ * Цвета и шрифты заданы в ТЗ (раздел 2) и docs/spec.md (§5).
+ * Остальные стили берут значения отсюда, чтобы палитра не расползалась по файлам.
+ */
+
+:root {
+  /* Фирменные цвета из ТЗ */
+  --color-coffee: #7A4A2A;    /* кофейный */
+  --color-cream: #F6EFE6;     /* сливочный */
+  --color-graphite: #24211F;  /* графит */
+  --color-white: #FFFFFF;
+
+  /* Производные цвета: наведение, границы, приглушённый текст */
+  --color-coffee-dark: #613A21;
+  --color-border: #D8C9B8;
+  --color-muted: #6B6259;
+  --color-body-text: #2E2A27;
+  --color-danger: #B3261E;
+
+  /* Шрифты Google Fonts: Unbounded — заголовки, Inter — текст */
+  --font-heading: "Unbounded", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+  /* Размеры заголовков через clamp(), чтобы длинные слова не вылезали на 375 px */
+  --fs-h1: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --fs-h3: clamp(1.2rem, 1.05rem + 0.8vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  /* Отступы */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+
+  /* Прочее: радиусы, ширина контейнера, фокус, анимации */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --container-max: 1200px;
+  --focus-color: #1F6FEB;
+  --focus-offset: 2px;
+  --transition: 0.2s ease;
+}

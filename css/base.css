@@ -1,0 +1,141 @@
+/*
+ * base.css — сброс стилей, типографика, контейнер и общие основы страницы.
+ * Опирается на переменные из tokens.css.
+ * Здесь нет стилей отдельных страниц: они появятся в pages.css при разработке страниц.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-body-text);
+  background-color: var(--color-cream);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-graphite);
+  overflow-wrap: break-word; /* длинные слова переносятся, а не вылезают за край */
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-coffee);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--color-coffee-dark);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Видимый фокус для клавиатуры (требование доступности) */
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+/* Контейнер страницы: держит ширину и одинаковые боковые отступы */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+/* Основное содержимое. На шаге R0 пустое, блоки появятся на страницах. */
+.main {
+  display: block;
+  min-height: 40vh;
+}
+
+/* Ссылка «Перейти к содержанию»: скрыта, пока на неё не встанет фокус */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -100%;
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-graphite);
+  color: var(--color-cream);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* Визуально скрытая подпись: видна только скринридеру */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Уважаем настройку «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
