@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Зерно 7 — кофейня, обжарка и школа бариста</title>
+  <meta name="description" content="Кофейня и школа бариста в Новоозёрске. Курсы для новичков и профи, собственная обжарка зерна, уютная атмосфера.">
+  <meta property="og:title" content="Зерно 7 — кофейня, обжарка и школа бариста">
+  <meta property="og:description" content="Кофейня и школа бариста в Новоозёрске. Курсы для новичков и профи, собственная обжарка зерна.">
+  <meta property="og:image" content="img/og-image.jpg">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <!-- ga4:start -->
+  <!-- ga4:end -->
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к содержанию</a>
+  
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__brand">
+        <a href="index.html" class="site-header__logo">Зерно 7</a>
+        <span class="site-header__tagline">кофейня, обжарка и школа бариста</span>
+      </div>
+      
+      <nav class="site-nav" aria-label="Главное меню">
+        <ul class="site-nav__list">
+          <li><a href="courses.html" class="site-nav__link">Курсы</a></li>
+          <li><a href="menu.html" class="site-nav__link">Меню</a></li>
+          <li><a href="beans.html" class="site-nav__link">Зерно</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+      
+      <div class="site-header__contacts">
+        <a href="tel:+79002070777" class="site-header__phone" 
+           data-event="contact_click" data-contact-method="phone">
+          +7 (900) 207-07-77
+        </a>
+        <a href="contacts.html" class="btn btn--primary" 
+           data-event="cta_click" data-button-name="header_signup">
+          Записаться
+        </a>
+        
+        <button class="site-header__burger" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <nav class="site-nav site-nav--mobile" aria-label="Мобильное меню">
+    <ul class="site-nav__list">
+      <li><a href="courses.html" class="site-nav__link">Курсы</a></li>
+      <li><a href="menu.html" class="site-nav__link">Меню</a></li>
+      <li><a href="beans.html" class="site-nav__link">Зерно</a></li>
+      <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+    </ul>
+  </nav>
+  
+  <main id="main-content">
+  </main>
+  
+  <footer class="site-footer">
+    <div class="container">
+      <address class="site-footer__address">
+        <strong>Зерно 7</strong><br>
+        614 101, г. Новоозёрск, пр. Обжарщиков, д. 7<br>
+        Пн–Вс: 08:00–22:00
+      </address>
+      
+      <div class="site-footer__social">
+        <a href="https://www.instagram.com/zerno7_coffee/" class="site-footer__social-link" 
+           data-event="social_click" data-social-platform="instagram"
+           target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+        <a href="https://vk.com/zerno7_coffee" class="site-footer__social-link" 
+           data-event="social_click" data-social-platform="vk"
+           target="_blank" rel="noopener noreferrer">
+          ВКонтакте
+        </a>
+        <a href="https://t.me/zerno7_coffee" class="site-footer__social-link" 
+           data-event="social_click" data-social-platform="telegram"
+           target="_blank" rel="noopener noreferrer">
+          Telegram
+        </a>
+      </div>
+      
+      <div class="site-footer__policy">
+        <a href="privacy.html" class="site-footer__policy-link">
+          Политика конфиденциальности
+        </a>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="js/data.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/common.js" defer></script>
+</body>
+</html>
