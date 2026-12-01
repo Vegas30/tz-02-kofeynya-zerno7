@@ -30,7 +30,7 @@
   <header class="site-header">
     <div class="container">
       <div class="site-header__brand">
-        <a href="index.html" class="site-header__logo">Зерно 7</a>
+        <a href="index.html" class="site-header__logo" aria-current="page">Зерно 7</a>
         <span class="site-header__tagline">кофейня, обжарка и школа бариста</span>
       </div>
       
@@ -72,6 +72,108 @@
   </nav>
   
   <main id="main-content">
+    <!-- Блок 1: Первый экран (герой) -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <h1 class="hero__title" id="hero-title"></h1>
+        <p class="hero__subtitle">Единственная школа бариста в Новоозёрске с собственной обжаркой и профессиональным оборудованием</p>
+        <a href="contacts.html" class="btn btn--primary btn--large" 
+           data-event="cta_click" data-button-name="hero_signup" data-page-section="hero">
+          Записаться на пробное занятие
+        </a>
+      </div>
+    </section>
+    
+    <!-- Блок 2: Курсы -->
+    <section class="courses" id="courses">
+      <div class="container">
+        <h2>Наши курсы</h2>
+        <div class="courses__grid" id="courses-grid">
+          <!-- Карточки курсов генерируются из js/data.js -->
+        </div>
+      </div>
+    </section>
+    
+    <!-- Блок 3: Тест "Какой курс вам подходит" -->
+    <section class="quiz" id="quiz">
+      <div class="container">
+        <h2>Какой курс вам подходит?</h2>
+        <p>Ответьте на 4 вопроса, и мы подберём курс специально для вас</p>
+        
+        <form id="quiz-form" class="quiz__form">
+          <div class="quiz__progress">Вопрос <span id="quiz-current">1</span> из 4</div>
+          
+          <div id="quiz-questions">
+            <!-- Вопросы генерируются из js/data.js -->
+          </div>
+          
+          <div class="quiz__nav">
+            <button type="button" id="quiz-prev" class="btn btn--secondary" disabled>Назад</button>
+            <button type="button" id="quiz-next" class="btn btn--primary">Далее</button>
+            <button type="submit" id="quiz-submit" class="btn btn--primary" style="display: none;">Показать результат</button>
+          </div>
+        </form>
+        
+        <div id="quiz-result" class="quiz__result" style="display: none;" aria-live="polite">
+          <h3 id="quiz-result-title"></h3>
+          <p id="quiz-result-description"></p>
+          <a href="contacts.html" id="quiz-result-link" class="btn btn--primary"
+             data-event="cta_click" data-button-name="quiz_signup" data-page-section="quiz">
+            Записаться
+          </a>
+          <button type="button" id="quiz-restart" class="btn btn--secondary">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Блок 4: Преподаватели -->
+    <section class="teachers" id="teachers">
+      <div class="container">
+        <h2>Преподаватели</h2>
+        <div class="teachers__grid" id="teachers-grid">
+          <!-- Карточки преподавателей генерируются из js/data.js -->
+        </div>
+      </div>
+    </section>
+    
+    <!-- Блок 5: Галерея класса -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <h2>Наш учебный класс</h2>
+        <div class="gallery__grid" id="gallery-grid">
+          <div class="gallery__item">
+            <img src="img/class-01.webp" alt="Учебный класс с тремя кофемашинами" loading="lazy">
+          </div>
+          <div class="gallery__item">
+            <img src="img/class-02.webp" alt="Рабочее место бариста" loading="lazy">
+          </div>
+          <div class="gallery__item">
+            <img src="img/class-03.webp" alt="Кофемолки и оборудование" loading="lazy">
+          </div>
+          <div class="gallery__item">
+            <img src="img/class-04.webp" alt="Зона практики" loading="lazy">
+          </div>
+          <div class="gallery__item">
+            <img src="img/class-05.webp" alt="Дегустационная зона" loading="lazy">
+          </div>
+          <div class="gallery__item">
+            <img src="img/class-06.webp" alt="Обучение в группе" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Блок 6: Повторный призыв к записи -->
+    <section class="cta-repeat" id="repeat-cta">
+      <div class="container">
+        <h2>Готовы начать?</h2>
+        <p>Запишитесь на курс сейчас и получите консультацию преподавателя бесплатно</p>
+        <a href="contacts.html" class="btn btn--primary btn--large"
+           data-event="cta_click" data-button-name="repeat_signup" data-page-section="repeat_cta">
+          Записаться
+        </a>
+      </div>
+    </section>
   </main>
   
   <footer class="site-footer">
@@ -84,17 +186,17 @@
       
       <div class="site-footer__social">
         <a href="https://www.instagram.com/zerno7_coffee/" class="site-footer__social-link" 
-           data-event="social_click" data-social-platform="instagram"
+           data-event="social_click" data-social-platform="instagram" data-page-section="footer"
            target="_blank" rel="noopener noreferrer">
           Instagram
         </a>
         <a href="https://vk.com/zerno7_coffee" class="site-footer__social-link" 
-           data-event="social_click" data-social-platform="vk"
+           data-event="social_click" data-social-platform="vk" data-page-section="footer"
            target="_blank" rel="noopener noreferrer">
           ВКонтакте
         </a>
         <a href="https://t.me/zerno7_coffee" class="site-footer__social-link" 
-           data-event="social_click" data-social-platform="telegram"
+           data-event="social_click" data-social-platform="telegram" data-page-section="footer"
            target="_blank" rel="noopener noreferrer">
           Telegram
         </a>
@@ -111,5 +213,8 @@
   <script src="js/data.js" defer></script>
   <script src="js/analytics.js" defer></script>
   <script src="js/common.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/index.js" defer></script>
 </body>
 </html>
