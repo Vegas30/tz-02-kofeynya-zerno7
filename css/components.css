@@ -474,3 +474,55 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Кнопки на тёмном фоне (герой и повторный CTA) */
+.hero .btn--primary,
+.cta-repeat .btn--primary {
+  background-color: var(--color-cream);
+  color: var(--color-coffee);
+}
+
+.hero .btn--primary:hover,
+.cta-repeat .btn--primary:hover {
+  background-color: #ffffff;
+  color: var(--color-coffee-dark);
+}
+
+/* Герой с фото */
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.hero__image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 768px) {
+  .hero .container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Фото в карточках */
+.card__image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+}
+
+.teacher-card { text-align: center; }
+
+.teacher-card__photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto var(--space-md);
+}

@@ -5,6 +5,20 @@
 (function() {
   'use strict';
   
+  /* Фото курсов и преподавателей (файлы из img/) */
+  var coursePhotos = {
+    barista_basic: 'img/course-barista.webp',
+    latte_art: 'img/course-latte-art.webp',
+    alternative: 'img/course-alternative.webp',
+    corporate: 'img/course-corporate.webp'
+  };
+  
+  var teacherPhotos = {
+    rieznikov: 'img/teacher-01.webp',
+    tarasova: 'img/teacher-02.webp',
+    vorontsov: 'img/teacher-03.webp'
+  };
+  
   function init() {
     if (!window.ZERNO) return;
     
@@ -29,6 +43,9 @@
     window.ZERNO.courses.forEach(function(course) {
       html += '<a href="courses.html#' + course.id + '" class="card course-card" ';
       html += 'data-event="view_course" data-course-name="' + course.id + '">';
+      if (coursePhotos[course.id]) {
+        html += '<img src="' + coursePhotos[course.id] + '" alt="Курс «' + course.title + '»" class="card__image">';
+      }
       html += '<h3 class="card__title">' + course.title + '</h3>';
       if (course.subtitle) {
         html += '<p class="card__text">' + course.subtitle + '</p>';
@@ -58,6 +75,9 @@
     
     window.ZERNO.teachers.forEach(function(teacher) {
       html += '<div class="card teacher-card">';
+      if (teacherPhotos[teacher.id]) {
+        html += '<img src="' + teacherPhotos[teacher.id] + '" alt="Фото: ' + teacher.name + '" class="card__image teacher-card__photo">';
+      }
       html += '<h3 class="card__title">' + teacher.name + '</h3>';
       html += '<p class="card__text"><strong>' + teacher.role + '</strong></p>';
       html += '<p class="card__text">' + teacher.experience + '</p>';
