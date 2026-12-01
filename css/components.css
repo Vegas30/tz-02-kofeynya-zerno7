@@ -270,7 +270,7 @@
 }
 
 @media (min-width: 768px) {
-  .site-nav { display: block; }
+  .site-nav:not(.site-nav--mobile) { display: block; }
   .site-header__burger { display: none; }
   .site-footer .container {
     flex-direction: row;
