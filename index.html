@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
 
   <!-- ga4:start -->
   <!-- ga4:end -->
@@ -71,8 +72,163 @@
     </div>
   </header>
 
-  <!-- Основное содержимое главной страницы появится в задаче R1 -->
-  <main class="main" id="main" tabindex="-1"></main>
+  <main class="main" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__tagline">Школа бариста «Зерно 7»</p>
+          <h1 class="hero__title" id="hero-title">Бариста за 5 занятий</h1>
+          <p class="hero__lead">Пять занятий по три часа, группа до шести человек и три профессиональные кофемашины в классе. Учим с нуля: от первого эспрессо до работы на смене.</p>
+          <a class="btn btn--primary btn--large" href="contacts.html" data-event="cta_click" data-button-name="hero_trial" data-page-section="hero">Записаться на обучение</a>
+        </div>
+        <figure class="hero__media">
+          <img src="img/hero.webp" alt="Бариста наливает молоко в чашку и рисует на кофе сердце" width="1600" height="1000">
+          <figcaption class="media-caption">Иллюстрация</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section courses" aria-labelledby="courses-title">
+      <div class="container">
+        <h2 class="section__title" id="courses-title">Курсы школы</h2>
+        <p class="section-note">Изображения курсов — иллюстрации.</p>
+        <div class="courses__grid">
+          <article class="course-card">
+            <a class="course-card__link" href="courses.html#course-barista_basic" data-event="view_course" data-course-name="barista_basic">
+              <figure class="course-card__media">
+                <img src="img/course-barista.webp" alt="Бариста готовит эспрессо на профессиональной кофемашине" width="1000" height="750" loading="lazy">
+                <figcaption class="media-caption">Иллюстрация</figcaption>
+              </figure>
+              <div class="course-card__body">
+                <h3 class="course-card__title">Бариста с нуля</h3>
+                <p class="course-card__meta">5 занятий по 3 часа</p>
+                <p class="course-card__price">14 900 ₽</p>
+              </div>
+            </a>
+          </article>
+          <article class="course-card">
+            <a class="course-card__link" href="courses.html#course-latte_art" data-event="view_course" data-course-name="latte_art">
+              <figure class="course-card__media">
+                <img src="img/course-latte-art.webp" alt="Чашка с рисунком в форме сердца на молочной пене" width="1000" height="750" loading="lazy">
+                <figcaption class="media-caption">Иллюстрация</figcaption>
+              </figure>
+              <div class="course-card__body">
+                <h3 class="course-card__title">Латте-арт</h3>
+                <p class="course-card__meta">3 занятия</p>
+                <p class="course-card__price">8 900 ₽</p>
+              </div>
+            </a>
+          </article>
+          <article class="course-card">
+            <a class="course-card__link" href="courses.html#course-alternative" data-event="view_course" data-course-name="alternative">
+              <figure class="course-card__media">
+                <img src="img/course-alternative.webp" alt="Воронка, кемекс и аэропресс на деревянном подносе" width="1000" height="750" loading="lazy">
+                <figcaption class="media-caption">Иллюстрация</figcaption>
+              </figure>
+              <div class="course-card__body">
+                <h3 class="course-card__title">Альтернативное заваривание</h3>
+                <p class="course-card__meta">2 занятия · воронка, аэропресс, кемекс</p>
+                <p class="course-card__price">5 900 ₽</p>
+              </div>
+            </a>
+          </article>
+          <article class="course-card">
+            <a class="course-card__link" href="courses.html#course-corporate" data-event="view_course" data-course-name="corporate">
+              <figure class="course-card__media">
+                <img src="img/course-corporate.webp" alt="Участники команды на мастер-классе за общим столом" width="1000" height="750" loading="lazy">
+                <figcaption class="media-caption">Иллюстрация</figcaption>
+              </figure>
+              <div class="course-card__body">
+                <h3 class="course-card__title">Корпоративный мастер-класс</h3>
+                <p class="course-card__meta">Для команды до 12 человек</p>
+                <p class="course-card__price">24 000 ₽</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section teachers" aria-labelledby="teachers-title">
+      <div class="container">
+        <h2 class="section__title" id="teachers-title">Преподаватели</h2>
+        <p class="section-note">Портреты — иллюстрации.</p>
+        <div class="teachers__grid">
+          <article class="teacher card">
+            <figure class="teacher__media">
+              <img src="img/teacher-01.webp" alt="Максим Резников, преподаватель курса «Бариста с нуля»" width="800" height="1000" loading="lazy">
+              <figcaption class="media-caption">Иллюстрация</figcaption>
+            </figure>
+            <h3 class="teacher__name">Максим Резников</h3>
+            <p class="teacher__role">Преподаватель курса «Бариста с нуля»</p>
+            <p class="teacher__experience">10 лет работает бариста, последние 4 года обучает новичков. Начинал с барной стойки, прошёл путь до старшего бариста.</p>
+          </article>
+          <article class="teacher card">
+            <figure class="teacher__media">
+              <img src="img/teacher-02.webp" alt="Алина Тарасова, преподаватель латте-арта" width="800" height="1000" loading="lazy">
+              <figcaption class="media-caption">Иллюстрация</figcaption>
+            </figure>
+            <h3 class="teacher__name">Алина Тарасова</h3>
+            <p class="teacher__role">Преподаватель латте-арта</p>
+            <p class="teacher__experience">Работает с молочной пеной с 2016 года. Ведёт латте-арт в школе с её открытия в 2024 году.</p>
+          </article>
+          <article class="teacher card">
+            <figure class="teacher__media">
+              <img src="img/teacher-03.webp" alt="Игорь Воронцов, обжарщик и преподаватель альтернативного заваривания" width="800" height="1000" loading="lazy">
+              <figcaption class="media-caption">Иллюстрация</figcaption>
+            </figure>
+            <h3 class="teacher__name">Игорь Воронцов</h3>
+            <p class="teacher__role">Обжарщик, преподаватель альтернативного заваривания</p>
+            <p class="teacher__experience">8 лет в кофе, обжаривает зерно «Зерно 7». Ведёт занятия по воронке, аэропрессу и кемексу.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 class="section__title" id="gallery-title">Фотографии класса</h2>
+        <p class="section-note">Фотографии класса — иллюстрации.</p>
+        <ul class="gallery__grid">
+          <li><button class="gallery__item" type="button" data-event="gallery_view" data-photo-index="1"><img src="img/class-01.webp" alt="Учебный класс школы бариста: три профессиональные кофемашины и группа учеников" width="1200" height="800" loading="lazy"></button></li>
+          <li><button class="gallery__item" type="button" data-event="gallery_view" data-photo-index="2"><img src="img/class-02.webp" alt="Преподаватель показывает ученикам, как работать с кофемашиной" width="1200" height="800" loading="lazy"></button></li>
+          <li><button class="gallery__item" type="button" data-event="gallery_view" data-photo-index="3"><img src="img/class-03.webp" alt="Руки ученика трамбуют молотый кофе в холдере" width="1200" height="800" loading="lazy"></button></li>
+          <li><button class="gallery__item" type="button" data-event="gallery_view" data-photo-index="4"><img src="img/class-04.webp" alt="Ученик взбивает молоко в питчере паровым краном кофемашины" width="1200" height="800" loading="lazy"></button></li>
+          <li><button class="gallery__item" type="button" data-event="gallery_view" data-photo-index="5"><img src="img/class-05.webp" alt="Три чашки с рисунками на молочной пене: сердце, тюльпан и розетта" width="1200" height="800" loading="lazy"></button></li>
+          <li><button class="gallery__item" type="button" data-event="gallery_view" data-photo-index="6"><img src="img/class-06.webp" alt="Ученики пробуют кофе, приготовленный воронкой и в кемексе" width="1200" height="800" loading="lazy"></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section quiz-section" aria-labelledby="quiz-title">
+      <div class="container">
+        <h2 class="section__title" id="quiz-title">Какой курс вам подходит</h2>
+        <p class="section-note">Ответьте на четыре вопроса — подскажем подходящий курс.</p>
+        <div class="quiz" data-quiz>
+          <noscript>
+            <p>Тест работает с включённым JavaScript. Если сомневаетесь в выборе, начните с курса «Бариста с нуля»: он рассчитан на новичков.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-repeat" aria-labelledby="repeat-title">
+      <div class="container cta-repeat__inner">
+        <div>
+          <h2 class="section__title" id="repeat-title">Готовы начать?</h2>
+          <p>Выберите курс или оставьте заявку — мы позвоним вам в течение часа.</p>
+        </div>
+        <a class="btn btn--primary btn--large" href="contacts.html" data-event="cta_click" data-button-name="repeat_enroll" data-page-section="repeat_cta">Записаться на курс</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="gallery-dialog" aria-label="Просмотр фотографии">
+    <form method="dialog" class="lightbox__bar">
+      <button class="lightbox__close" type="submit">Закрыть</button>
+    </form>
+    <img class="lightbox__image" src="img/class-01.webp" alt="Просмотр фотографии класса" width="1200" height="800">
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">
@@ -113,5 +269,7 @@
   <script src="js/data.js" defer></script>
   <script src="js/analytics.js" defer></script>
   <script src="js/common.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/gallery.js" defer></script>
 </body>
 </html>

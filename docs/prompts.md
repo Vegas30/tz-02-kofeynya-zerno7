@@ -115,4 +115,22 @@ Sonnet 5.5
 
 **Что исправлено вручную:** заполняется автором после проверки.
 
+## 008
+
+**Инструмент и версия:** агент Cline в VS Code; ветка `impl/deepseek-v4-1-flash` (DeepSeek V4.1 Flash по имени ветки; точную версию подтверждает автор).
+
+**Запрос:**
+
+> Задача R1 — страница index.html. Сделай её по docs/appendix-a.md
+> (блоки и их порядок) и строке R1 из docs/tasks.md.
+> <head>, шапку и подвал скопируй из index.html, меняя только title,
+> description, og-теги и aria-current. Данные бери только из js/data.js,
+> события описывай атрибутами data-event по docs/data-schema.md.
+> Соблюдай AGENTS.md. Другие страницы не трогай, кроме общих файлов,
+> если без этого не обойтись. Один коммит «R1: index.html».
+
+**Что получилось:** наполнена главная страница `index.html` по [appendix-a.md](appendix-a.md): первый экран с оффером «Бариста за 5 занятий» и кнопкой записи, 4 карточки курсов со ссылками на `courses.html`, тест «Какой курс вам подходит» (`js/quiz.js`), 3 карточки преподавателей, галерея из 6 фото с просмотром (`js/gallery.js`) и окном `<dialog>`, повторный призыв к записи. Добавлены `css/pages.css` (блоки главной, медиазапросы) и подключён в `<head>` после `components.css`. События — атрибутами `data-event` по [data-schema.md](data-schema.md): `view_course`, `cta_click` (`hero_trial`, `quiz_enroll`, `repeat_enroll`), `gallery_view`; `quiz_complete` — через `Z7.track`. Данные и alt-тексты — из `js/data.js` и `img/`. Шапка и подвал — из R0.
+
+**Что исправлено вручную:** заполняется автором после проверки.
+
 Related: [INDEX.md](INDEX.md), [workflow.md](workflow.md)
