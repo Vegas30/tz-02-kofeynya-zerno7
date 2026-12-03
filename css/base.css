@@ -1,0 +1,115 @@
+/*
+ * Базовые правила: сброс отступов, фон, шрифты, заголовки, контейнер, фокус.
+ * Значения цветов и размеров берутся из tokens.css.
+ */
+
+/* Все элементы считаются с рамкой, так ширина не «распирает» экран */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Убираем отступы браузера и задаём фон и основной текст */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-graphite);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  /* Запрещаем горизонтальную прокрутку на узких экранах */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Картинки не выходят за свою колонку */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ссылки в тексте: цвет кофейный, подчёркивание видно */
+a {
+  color: var(--color-coffee);
+  text-underline-offset: 0.2em;
+}
+
+/* Заголовки Unbounded; размер плавно меняется от ширины экрана, чтобы на 375 px не уезжали за край */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  /* Длинные слова переносятся, а не вылезают за край */
+  overflow-wrap: anywhere;
+  margin: 0 0 var(--space-2);
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 3vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 1rem + 2vw, 2.25rem);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+/* Контейнер ограничивает ширину содержимого и даёт боковые отступы */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Видимый фокус для клавиатуры: без него пользователь не видит, где он находится */
+:focus-visible {
+  outline: 3px solid var(--color-coffee);
+  outline-offset: 3px;
+}
+
+/* Текст только для программ чтения с экрана: виден им, но не глазу */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ссылка «Перейти к содержанию» появляется только при фокусе клавишей Tab */
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 100;
+  background-color: var(--color-graphite);
+  color: var(--color-cream);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-1);
+}

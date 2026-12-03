@@ -1,0 +1,267 @@
+/*
+ * Повторяющиеся блоки: шапка, подвал, кнопки, карточка.
+ * Вёрстка сначала для телефона (375 px), с ширины 768 px шапка показывает меню в строку.
+ */
+
+/* ---------- Шапка ---------- */
+
+.site-header {
+  position: relative;
+  background-color: var(--color-cream);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 64px;
+}
+
+/* Логотип: текст, ведёт на главную */
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-graphite);
+  text-decoration: none;
+}
+
+/* Кнопка-бургер: видна только на телефоне, три полоски */
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-graphite);
+  border-radius: 2px;
+}
+
+/* Панель меню на телефоне: скрыта, JS открывает её классом is-open */
+.site-header__panel {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 60;
+  padding: var(--space-2) var(--gutter) var(--space-3);
+  background-color: var(--color-cream);
+  border-bottom: 1px solid var(--color-line);
+  box-shadow: 0 8px 16px rgba(36, 33, 31, 0.08);
+}
+
+.site-header__panel.is-open {
+  display: block;
+}
+
+/* Список пунктов меню */
+.site-nav {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-weight: 600;
+  color: var(--color-graphite);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Пункт текущей страницы: подчёркнут кофейным цветом */
+.site-nav__link[aria-current="page"] {
+  color: var(--color-coffee);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Телефон и кнопка записи в панели */
+.site-header__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.site-header__phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  font-weight: 600;
+  color: var(--color-graphite);
+  text-decoration: none;
+}
+
+/* Широкий экран: меню и кнопки в одну строку, бургер прячется */
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-header__panel {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .site-header__panel.is-open {
+    display: flex;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .site-nav__link {
+    min-height: var(--touch-min);
+    border-bottom: 0;
+  }
+
+  .site-header__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+/* ---------- Кнопки ---------- */
+
+/* Общие свойства: высота и ширина не меньше 44 px (ТЗ, адаптив) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Главная кнопка: кофейный фон, белый текст (контраст 7,4) */
+.btn--primary {
+  background-color: var(--color-coffee);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-coffee-dark);
+}
+
+/* Второстепенная кнопка: контур кофейного цвета на светлом фоне */
+.btn--secondary {
+  background-color: var(--color-cream-light);
+  color: var(--color-coffee);
+  border-color: var(--color-coffee);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-coffee);
+  color: var(--color-white);
+}
+
+/* ---------- Карточка ---------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background-color: var(--color-cream-light);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.card p {
+  margin: 0;
+}
+
+/* ---------- Подвал ---------- */
+
+/* Подвал на графитовом фоне: текст сливочный, кофейный здесь нельзя (контраст 2,2) */
+.site-footer {
+  padding: var(--space-4) 0;
+  background-color: var(--color-graphite);
+  color: var(--color-cream);
+}
+
+.site-footer a {
+  color: var(--color-cream);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.site-footer__brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0 0 var(--space-1);
+}
+
+/* Ряд ссылок на соцсети */
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-1);
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
