@@ -1,0 +1,58 @@
+/*
+ * tokens.css — все настройки оформления в одном месте: цвета, шрифты, размеры, отступы.
+ * Остальные файлы CSS берут значения отсюда через var(--имя).
+ * Три фирменных цвета заданы в ТЗ и не меняются.
+ * Контраст (WCAG) в комментариях посчитан вручную по формуле, в браузере не измерялся.
+ */
+:root {
+  /* Фирменные цвета */
+  --color-coffee: #7A4A2A;
+  --color-cream: #F6EFE6;
+  --color-graphite: #24211F;
+
+  /* Дополнительные оттенки */
+  --color-white: #FFFFFF;
+  --color-paper: #FFFAF3;        /* фон карточек: чуть светлее сливочного */
+  --color-cream-deep: #EDE1D1;   /* плашки и неактивные кнопки на сливочном фоне */
+  --color-coffee-dark: #5E3820;  /* кофейная кнопка при наведении */
+  --color-line: #D9CBB9;         /* тонкие рамки и разделители на светлом фоне */
+  --color-line-dark: rgba(246, 239, 230, 0.25);  /* разделители на графитовом фоне */
+  --color-text-muted: #5C534C;   /* второстепенный текст на светлом фоне, контраст около 6,5 */
+  --color-cream-muted: #D3C8BA;  /* второстепенный текст на графитовом фоне, контраст около 9,7 */
+
+  /* Шрифты: Unbounded для заголовков, Inter для текста (подключены в <head> через Google Fonts) */
+  --font-heading: "Unbounded", "Arial", sans-serif;
+  --font-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Размеры текста. Заголовки растут вместе с шириной экрана, но не выходят за указанные пределы */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-h3: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+  --text-h2: clamp(1.375rem, 1.1rem + 1.4vw, 2.125rem);
+  --text-h1: clamp(1.625rem, 1.15rem + 2.3vw, 3rem);
+
+  /* Отступы */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Раскладка */
+  --container: 72rem;                      /* максимальная ширина содержимого */
+  --gutter: clamp(1rem, 4vw, 2rem);        /* поля слева и справа от содержимого */
+  --header-height: 4.5rem;                 /* высота строки шапки */
+
+  /* Скругления, тень, анимация, слои */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --shadow-panel: 0 14px 24px -14px rgba(36, 33, 31, 0.4);
+  --transition: 150ms ease;
+  --z-header: 50;
+  --z-skip: 100;
+}

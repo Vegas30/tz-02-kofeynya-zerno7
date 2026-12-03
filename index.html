@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зерно 7 — школа бариста, кофейня и обжарка</title>
+  <meta name="description" content="Бариста за 5 занятий в школе «Зерно 7»: кофейня, собственная обжарка и курсы. В группе не больше 6 человек, в классе три профессиональные кофемашины.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Зерно 7">
+  <meta property="og:title" content="Зерно 7 — школа бариста, кофейня и обжарка">
+  <meta property="og:description" content="Бариста за 5 занятий в школе «Зерно 7»: кофейня, собственная обжарка и курсы. В группе не больше 6 человек, в классе три профессиональные кофемашины.">
+  <meta property="og:image" content="img/og-main.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Чашка капучино с сердцем на деревянном столе и кофейные зёрна">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- ga4:start -->
+  <!-- ga4:end -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Unbounded:wght@600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="logo" href="index.html" aria-current="page">
+        <img class="logo__img" src="img/favicon.svg" width="40" height="40" alt="Зерно 7">
+        <span class="logo__text">
+          <span class="logo__name" aria-hidden="true">Зерно 7</span>
+          <span class="logo__tagline">кофейня, обжарка и школа бариста</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+
+      <div class="site-header__panel" id="site-menu">
+        <nav aria-label="Основное меню">
+          <ul class="site-nav">
+            <li><a href="courses.html">Курсы</a></li>
+            <li><a href="menu.html">Меню</a></li>
+            <li><a href="beans.html">Зерно</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a class="phone-link" href="tel:+79002070777" data-event="contact_click" data-contact-type="phone">+7 (900) 207-07-77</a>
+          <a class="btn btn--primary" href="contacts.html" data-event="cta_click" data-button-name="header_enroll" data-page-section="header">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__name">Зерно 7</p>
+          <p class="site-footer__tagline">кофейня, обжарка и школа бариста</p>
+        </div>
+        <div>
+          <p class="site-footer__title">Как нас найти</p>
+          <address>614 101, г. Новоозёрск, пр. Обжарщиков, д. 7</address>
+          <p>Пн–Вс, 08:00–22:00</p>
+        </div>
+        <nav aria-label="Соцсети">
+          <p class="site-footer__title">Мы в соцсетях</p>
+          <ul class="site-footer__list">
+            <li><a href="https://www.instagram.com/zerno7_coffee/" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+            <li><a href="https://vk.com/zerno7_coffee" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+            <li><a href="https://t.me/zerno7_coffee" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <p>© ООО «Зерно Семь»</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/common.js" defer></script>
+</body>
+</html>

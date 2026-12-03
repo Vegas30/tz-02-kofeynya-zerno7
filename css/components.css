@@ -1,0 +1,496 @@
+/*
+ * components.css — готовые блоки, из которых собираются страницы:
+ * кнопки, шапка с меню, подвал, карточка.
+ * Размеры кнопок и ссылок не меньше 44×44 px (требование ТЗ).
+ * Подключается после base.css.
+ */
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+/* Главная кнопка: белый текст на кофейном (контраст около 7,4) */
+.btn--primary {
+  background: var(--color-coffee);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-coffee-dark);
+  color: var(--color-white);
+}
+
+/* Второстепенная кнопка: кофейная рамка на сливочном фоне */
+.btn--secondary {
+  background: transparent;
+  border-color: var(--color-coffee);
+  color: var(--color-coffee);
+}
+
+.btn--secondary:hover {
+  background: var(--color-coffee);
+  color: var(--color-white);
+}
+
+/* Кнопка для тёмного фона: сливочная, текст графитовый */
+.btn--light {
+  background: var(--color-cream);
+  color: var(--color-graphite);
+}
+
+.btn--light:hover {
+  background: var(--color-white);
+  color: var(--color-graphite);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Неактивная кнопка (aria-disabled у ссылки или disabled у <button>). Правило стоит последним, чтобы побеждать наведение */
+.btn[aria-disabled="true"],
+.btn[aria-disabled="true"]:hover,
+.btn:disabled {
+  border-color: var(--color-line);
+  background: var(--color-cream-deep);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Шапка ---------- */
+
+/* Шапка закреплена вверху экрана */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-cream);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+
+/* Логотип: значок и название. Подпись под названием видна только на широком экране */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  color: var(--color-graphite);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-graphite);
+}
+
+.logo__img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo__name {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.logo__tagline {
+  display: none;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* Панель меню: на широком экране лежит в одну строку (меню слева, телефон и кнопка справа) */
+.site-header__panel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-6);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-graphite);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--color-coffee);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+/* Текущая страница выделена цветом и подчёркиванием, а не только цветом */
+.site-nav a[aria-current="page"] {
+  color: var(--color-coffee);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-graphite);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone-link:hover {
+  color: var(--color-coffee);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Кнопка-бургер: на широком экране скрыта */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--color-graphite);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-graphite);
+  cursor: pointer;
+}
+
+/* Три полоски бургера. Средняя — сам элемент, верхняя и нижняя — его ::before и ::after */
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.nav-toggle__bars {
+  position: relative;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle__bars::before {
+  top: -7px;
+}
+
+.nav-toggle__bars::after {
+  top: 7px;
+}
+
+/* Когда меню открыто, полоски превращаются в крестик */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars {
+  background: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Широкий экран: подпись под логотипом помещается */
+@media (min-width: 75rem) {
+  .logo__tagline {
+    display: block;
+  }
+}
+
+/* Узкий экран и планшет: меню прячется за бургер и раскрывается под шапкой.
+   Открытием управляет атрибут aria-expanded у кнопки, его переключает js/common.js */
+@media (max-width: 63.999rem) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-header__panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    padding: var(--space-3) var(--gutter) var(--space-5);
+    overflow-y: auto;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-cream);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .nav-toggle[aria-expanded="true"] + .site-header__panel {
+    display: flex;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-nav a {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .site-header__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .site-header__actions .phone-link {
+    justify-content: center;
+  }
+}
+
+/* Если в браузере выключен JavaScript, бургер не работает: показываем меню сразу, под логотипом */
+@media (max-width: 63.999rem) and (scripting: none) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-header__bar {
+    flex-wrap: wrap;
+  }
+
+  .site-header__panel {
+    display: flex;
+    position: static;
+    flex-basis: 100%;
+    max-height: none;
+    padding-inline: 0;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Подвал ---------- */
+/* Подвал тёмный: в разметке у него также класс on-dark (сливочный текст и ссылки) */
+
+.site-footer {
+  flex: none;
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.site-footer p {
+  margin: 0 0 var(--space-2);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .site-footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.site-footer__name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.site-footer__tagline {
+  color: var(--color-cream-muted);
+}
+
+.site-footer__title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.site-footer address {
+  margin: 0 0 var(--space-2);
+  font-style: normal;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__list a,
+.site-footer__bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line-dark);
+  font-size: var(--text-sm);
+}
+
+.site-footer__bottom p {
+  margin: 0;
+  color: var(--color-cream-muted);
+}
+
+/* ---------- Карточка ---------- */
+/* Состав: .card > (.card__media) + .card__body > .card__title, .card__text, .card__footer */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+
+.card__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  background: var(--color-cream-deep);
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--text-h3);
+}
+
+.card__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.card__footer {
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+/* Карточка-ссылка: ссылка в заголовке растягивается на всю карточку, поэтому нажимается вся карточка */
+.card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__link:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+/* Фокус рисуем вокруг всей карточки, а не вокруг одного заголовка */
+.card__link:focus-visible {
+  outline: none;
+}
+
+.card__link:focus-visible::after {
+  outline: 3px solid var(--color-graphite);
+  outline-offset: 3px;
+}
+
+.card:hover {
+  border-color: var(--color-coffee);
+}
+
+/* Сетка карточек: столько колонок, сколько помещается; на узком экране одна колонка */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
