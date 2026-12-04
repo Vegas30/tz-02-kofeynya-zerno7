@@ -1,0 +1,168 @@
+
+/* ---------- Страница «Меню» ---------- */
+
+/* Фильтр: подпись и ряд кнопок. Без JavaScript кнопки ничего не делают, поэтому фильтр и счётчик прячем, а весь список остаётся виден */
+.menu-filter__label {
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+}
+
+.menu-filter__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (scripting: none) {
+  .menu-filter,
+  .menu-status {
+    display: none;
+  }
+}
+
+/* Кнопка фильтра. Выбранная (aria-pressed="true") закрашена кофейным и отмечена галочкой: выбор виден не только цветом */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid var(--color-coffee);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-coffee);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.chip:hover {
+  background: var(--color-cream-deep);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-pressed="true"]:hover {
+  background: var(--color-coffee);
+  color: var(--color-white);
+}
+
+/* Галочка: в первой строке запасной вариант, во второй то же с пустой подписью для экранных дикторов, чтобы они её не зачитывали */
+.chip[aria-pressed="true"]::before {
+  content: "\2713";
+  content: "\2713" / "";
+}
+
+/* Строка под заголовком списка: сколько позиций показано или что категория пуста */
+.menu-status {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.menu-group {
+  margin-bottom: var(--space-6);
+}
+
+.menu-group:last-child {
+  margin-bottom: 0;
+}
+
+/* Позиции сеткой: столько колонок, сколько помещается; на узком экране одна */
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Позиция: название слева, цена справа, ниже пояснение и подписи */
+.menu-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+
+.menu-item p {
+  margin: 0;
+}
+
+.menu-item__title {
+  font-weight: 600;
+}
+
+.menu-item__price {
+  color: var(--color-coffee);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menu-item__note,
+.menu-item__meta {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.menu-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Подпись «Без лактозы»: рамка и текст, а не только цвет */
+.menu-item__tag {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-coffee);
+  border-radius: 999px;
+  color: var(--color-coffee);
+  font-weight: 600;
+}
+
+/* ---------- Карта и адрес ---------- */
+
+.map__grid {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+@media (min-width: 60rem) {
+  .map__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.map__address {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.map__hours {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.map__media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream-deep);
+}
