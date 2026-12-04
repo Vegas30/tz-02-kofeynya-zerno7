@@ -297,3 +297,141 @@
 .cta-band .btn {
   margin-top: var(--space-4);
 }
+
+/* ---------- Страница «Курсы» ---------- */
+
+/* Карточки курсов шире, чем на главной: внутри программа по занятиям. Две колонки на широком экране */
+.cards--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+
+/* Карточку, на которую пришли по ссылке courses.html#course-..., обводим кофейной рамкой */
+.card:target {
+  border-color: var(--color-coffee);
+  box-shadow: 0 0 0 3px var(--color-coffee);
+}
+
+.card__program-title {
+  margin: var(--space-2) 0 0;
+  font-weight: 600;
+}
+
+/* Темы занятий: нумерованный список, номер совпадает с номером занятия */
+.card__program {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.card__program li {
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- Даты потоков ---------- */
+
+.intakes {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 60rem) {
+  .intakes {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+.intakes__group {
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+
+.intakes__group > p {
+  margin-bottom: var(--space-4);
+}
+
+.intakes__title {
+  font-size: var(--text-h3);
+}
+
+/* Пока скрипт не добавил строки, пустой список не показываем */
+.intakes__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intakes__list:empty {
+  display: none;
+}
+
+.intakes__note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Строка потока: дата и места слева, кнопка справа; на узком экране кнопка переносится вниз */
+.intake {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.intake:first-child {
+  border-top: 0;
+}
+
+.intake__date {
+  margin: 0;
+  font-weight: 600;
+}
+
+.intake__seats {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Поток без мест: подпись «Мест нет» остаётся текстом, а не только цветом */
+.intake--full .intake__date {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Частые вопросы ---------- */
+
+.faq {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 48rem;
+}
+
+.faq__item {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+
+/* Вопрос нажимается всей строкой, высота не меньше 44 px */
+.faq__question {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq__item[open] .faq__question {
+  color: var(--color-coffee);
+}
+
+.faq__answer {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4);
+}
