@@ -226,8 +226,12 @@
   color: var(--color-cream);
 }
 
+/* Ссылки подвала не ниже 44 px по высоте, чтобы по ним удобно нажимать пальцем (AGENTS: кнопки и ссылки ≥ 44 px) */
 .site-footer a {
   color: var(--color-cream);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .site-footer__inner {

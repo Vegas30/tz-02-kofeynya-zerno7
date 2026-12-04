@@ -57,14 +57,31 @@ function buildIntakeItem(intake, courseId) {
   return item;
 }
 
-// Заполняет один список потоков: добавляет строки всех потоков этого курса в порядке данных.
+// Сегодняшняя дата в виде «2026-12-04» по местному времени посетителя.
+// Даты потоков в data.js записаны в том же формате, поэтому их можно сравнивать как строки.
+function todayIsoDate() {
+  var now = new Date();
+  var month = String(now.getMonth() + 1);
+  if (month.length < 2) {
+    month = "0" + month;
+  }
+  var day = String(now.getDate());
+  if (day.length < 2) {
+    day = "0" + day;
+  }
+  return now.getFullYear() + "-" + month + "-" + day;
+}
+
+// Заполняет один список потоков: добавляет строки потоков этого курса в порядке данных.
+// Потоки, дата которых уже прошла, не показываем: иначе они выглядят как «Мест нет».
 function fillIntakeList(list) {
   var courseId = list.getAttribute("data-intakes");
   var intakes = window.ZERNO.intakes;
+  var today = todayIsoDate();
   var added = 0;
 
   for (var i = 0; i < intakes.length; i++) {
-    if (intakes[i].courseId === courseId) {
+    if (intakes[i].courseId === courseId && intakes[i].date >= today) {
       list.appendChild(buildIntakeItem(intakes[i], courseId));
       added = added + 1;
     }
