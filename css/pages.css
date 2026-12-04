@@ -1,0 +1,299 @@
+/*
+ * pages.css — стили, которые нужны отдельным страницам: разделы, первый экран, тест, галерея.
+ * Сейчас здесь стили главной страницы (index.html); стили других страниц добавятся в этот же файл.
+ * Подключается последним, после components.css.
+ */
+
+/* ---------- Общее для разделов ---------- */
+
+/* Раздел страницы: отступы сверху и снизу растут с шириной экрана */
+.section {
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+/* Раздел на чуть более тёмном сливочном фоне: чередуем с обычными, чтобы разделы не сливались */
+.section--alt {
+  background: var(--color-cream-deep);
+}
+
+/* Короткое пояснение под заголовком раздела */
+.section__lead {
+  max-width: 40rem;
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+/* Блок на кофейном фоне. Текст белый (контраст около 7,4), обводка фокуса сливочная:
+   графитовая на кофейном почти не видна */
+.on-coffee {
+  background: var(--color-coffee);
+  color: var(--color-white);
+}
+
+.on-coffee :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+/* Картинка с подписью «Иллюстрация»: фото сделаны нейросетью, об этом сказано прямо */
+.media {
+  position: relative;
+}
+
+.media__label {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: 2px var(--space-3);
+  border-radius: 999px;
+  background: var(--color-graphite);
+  color: var(--color-cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ---------- Первый экран ---------- */
+
+.hero {
+  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) 0;
+}
+
+.hero__grid {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+@media (min-width: 60rem) {
+  .hero__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.hero h1 {
+  font-size: clamp(1.875rem, 1.2rem + 3vw, 3.5rem);
+}
+
+.hero__lead {
+  max-width: 34rem;
+  font-size: var(--text-lg);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.hero__facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__facts li {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-coffee);
+}
+
+.hero__media img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream-deep);
+}
+
+/* ---------- Курсы и преподаватели (карточки) ---------- */
+
+.card__meta {
+  margin: 0;
+  font-weight: 600;
+}
+
+.card__price {
+  margin: 0;
+  color: var(--color-coffee);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+.card__role {
+  margin: 0;
+  color: var(--color-coffee);
+  font-weight: 600;
+}
+
+/* Портрет вытянут по вертикали: у фото преподавателей пропорция 4:5 */
+.card__media--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+/* ---------- Тест «Какой курс вам подходит» ---------- */
+
+.quiz__box {
+  max-width: 44rem;
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+
+.quiz__progress {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.quiz__fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border: 0;
+}
+
+.quiz__question {
+  margin-bottom: var(--space-4);
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Вариант ответа: вся строка нажимается, высота не меньше 44 px */
+.quiz__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin-bottom: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.quiz__option input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-coffee);
+}
+
+.quiz__option:hover,
+.quiz__option:has(input:checked) {
+  border-color: var(--color-coffee);
+}
+
+.quiz__option:has(input:checked) {
+  background: var(--color-cream-deep);
+}
+
+.quiz__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.quiz__result-label {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.quiz__result-title {
+  margin-bottom: var(--space-2);
+}
+
+.quiz__result-title:focus {
+  outline: none;
+}
+
+.quiz__result-price {
+  margin-bottom: var(--space-5);
+  color: var(--color-coffee);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+/* ---------- Галерея ---------- */
+
+.note {
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+.gallery__link {
+  position: relative;
+  display: block;
+}
+
+.gallery__link img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-cream-deep);
+}
+
+/* Окно просмотра фото. Тёмное, поэтому текст и кнопки сливочные */
+.lightbox {
+  width: min(100% - 2rem, 60rem);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+.lightbox::backdrop {
+  background: rgba(36, 33, 31, 0.8);
+}
+
+.lightbox__stage img {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.lightbox__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+/* ---------- Повторный призыв к записи ---------- */
+
+.cta-band__inner {
+  max-width: 40rem;
+}
+
+.cta-band .btn {
+  margin-top: var(--space-4);
+}
