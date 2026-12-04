@@ -251,6 +251,145 @@
   justify-items: start;
 }
 
+/* ---------- Страница курсов ---------- */
+
+.page-intro {
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.page-intro h1 {
+  margin-bottom: var(--space-2);
+}
+
+/* Подпись «Программа по занятиям» внутри карточки */
+.course-card__subhead {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: var(--space-1) 0 0;
+}
+
+.course-card__program {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.course-card__program li + li {
+  margin-top: 0.25rem;
+}
+
+/* Якорь из карточки на главной (courses.html#course-<код>) не прячется под край экрана */
+.course-card {
+  scroll-margin-top: var(--space-3);
+}
+
+/* Группа потоков одного курса */
+.intake-group {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.intake-group:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.intake-group h3 {
+  margin-bottom: var(--space-2);
+}
+
+.intake-group p {
+  margin-bottom: var(--space-2);
+}
+
+.intake-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Одна строка потока: дата, места и кнопка. На телефоне — столбиком */
+.intake {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.intake__date {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.intake__seats {
+  margin: 0;
+  font-weight: 600;
+}
+
+.intake__button {
+  justify-self: start;
+}
+
+/* Неактивный поток: серая кнопка, hover не меняет её цвет (правило G-10) */
+.intake__button:disabled,
+.intake__button:disabled:hover {
+  background-color: var(--color-line);
+  border-color: var(--color-line);
+  color: var(--color-graphite);
+  cursor: not-allowed;
+}
+
+/* Частые вопросы: каждый вопрос раскрывается нативным details */
+.faq {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.faq__item {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 0 var(--space-2);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: var(--space-1) 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Скрываем стандартный маркер браузера и ставим свой плюс/минус */
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::after {
+  content: "+";
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-coffee);
+}
+
+.faq__item[open] > .faq__question::after {
+  content: "\2212";
+}
+
+.faq__item p {
+  padding-bottom: var(--space-2);
+  margin: 0;
+}
+
 /* ---------- Широкие экраны ---------- */
 
 @media (min-width: 768px) {
@@ -270,6 +409,12 @@
 
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Строка потока в одну линию: дата, места, кнопка */
+  .intake {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: center;
   }
 }
 
