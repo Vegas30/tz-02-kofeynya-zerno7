@@ -374,3 +374,116 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Страница курсов */
+.page-hero {
+  padding-top: 36px;
+  padding-bottom: 24px;
+}
+
+.courses-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.course-program {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+.course-program li {
+  margin-bottom: 6px;
+}
+
+.intakes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.intake-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.intake-card--full {
+  opacity: 0.78;
+}
+
+.intake-card__title {
+  margin: 0 0 4px;
+  font-size: 1.0625rem;
+}
+
+.intake-card__meta {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.pdf-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 820px;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 4px 18px;
+}
+
+.faq-item__q {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-item__a {
+  padding-bottom: 14px;
+  color: var(--text-muted);
+}
+
+.faq-item__a p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .courses-detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .intake-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .pdf-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
