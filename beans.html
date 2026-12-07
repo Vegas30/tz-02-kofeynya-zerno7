@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зерно собственной обжарки — Зерно 7</title>
+  <meta name="description" content="Шесть сортов кофе собственной обжарки «Зерно 7»: Бразилия, Индия, Колумбия, Гватемала, Эфиопия и Кения. Упаковки по 250 г, помощь с выбором обжарки и заказ.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Зерно собственной обжарки — Зерно 7">
+  <meta property="og:description" content="Свежеобжаренный кофе в зёрнах: 6 сортов светлой, средней и тёмной обжарки от «Зерно 7».">
+  <meta property="og:image" content="img/og-beans.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <!-- ga4:start -->
+  <!-- ga4:end -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html">
+        <img class="site-logo__img" src="img/favicon.svg" alt="Логотип кофейни и школы бариста «Зерно 7»" width="36" height="36">
+        <span>Зерно 7</span>
+      </a>
+
+      <button type="button" class="burger-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="burger-btn__icon" aria-hidden="true">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </span>
+      </button>
+
+      <div class="site-header__drawer" id="site-nav">
+        <nav aria-label="Основное меню">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="courses.html">Курсы</a></li>
+            <li><a class="site-nav__link" href="menu.html">Меню</a></li>
+            <li><a class="site-nav__link" href="beans.html" aria-current="page">Зерно</a></li>
+            <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a class="site-header__phone" href="tel:+79002070777" data-event="contact_click" data-contact-type="phone">+7 (900) 207-07-77</a>
+          <a class="btn btn--primary" href="contacts.html" data-event="cta_click" data-button-name="header_enroll" data-page-section="header">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__eyebrow">Собственная обжарка</span>
+          <h1>Зерно «Зерно 7»</h1>
+          <p class="hero__lead">Обжариваем кофе небольшими партиями в пачках по 250 г. Выберите сорт под эспрессо (концентрированный кофе под давлением) или фильтр-кофе.</p>
+          <a class="btn btn--primary hero__btn-main" href="#beans-catalog">Смотреть 6 сортов</a>
+        </div>
+        <figure class="hero__media">
+          <img class="location-img" src="img/roastery.webp" alt="Небольшая обжарочная машина, деревянный поднос со свежеобжаренным зерном и мешки с зелёным кофе" width="1200" height="800">
+          <figcaption class="illustration-caption">Иллюстрация</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="beans-catalog">
+      <div class="container">
+        <div class="section__header">
+          <h2>Сорта кофе</h2>
+          <p class="section__lead">У каждого сорта указаны страна, способ обработки и вкусовой профиль. Нажмите на карточку, чтобы выбрать сорт.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--2 cards-grid--3">
+          <article class="card" data-event="bean_view" data-bean-name="brazil-santos" data-roast-level="medium">
+            <img class="bean-card__img" src="img/beans-medium.webp" alt="Зёрна средней обжарки, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <div class="course-card__meta">
+                <h3 class="card__title">Бразилия Сантос</h3>
+                <span class="course-card__price">от 690 ₽</span>
+              </div>
+              <ul class="bean-specs">
+                <li><strong>Страна:</strong> Бразилия</li>
+                <li><strong>Обработка:</strong> натуральная (сушка ягод кофе целиком на солнце)</li>
+                <li><strong>Вкус:</strong> молочный шоколад, фундук, карамель</li>
+                <li><strong>Обжарка:</strong> средняя · 250 г</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" data-event="bean_view" data-bean-name="india-malabar" data-roast-level="dark">
+            <img class="bean-card__img" src="img/beans-dark.webp" alt="Зёрна тёмной обжарки с блестящей поверхностью, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <div class="course-card__meta">
+                <h3 class="card__title">Индия Мансунд Малабар</h3>
+                <span class="course-card__price">от 750 ₽</span>
+              </div>
+              <ul class="bean-specs">
+                <li><strong>Страна:</strong> Индия</li>
+                <li><strong>Обработка:</strong> муссонная (выдержка во влажном морском климате для мягкости)</li>
+                <li><strong>Вкус:</strong> тёмный шоколад, специи, пряное дерево</li>
+                <li><strong>Обжарка:</strong> тёмная · 250 г</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card" data-event="bean_view" data-bean-name="colombia-huila" data-roast-level="medium">
+            <img class="bean-card__img" src="img/beans-medium.webp" alt="Зёрна средней обжарки, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <div class="course-card__meta">
+                <h3 class="card__title">Колумбия Уила</h3>
+                <span class="course-card__price">от 790 ₽</span>
+              </div>
+              <ul class="bean-specs">
+                <li><strong>Страна:</strong> Колумбия</li>
+                <li><strong>Обработка:</strong> мытая (очистка зерна от мякоти водой перед сушкой)</li>
+                <li><strong>Вкус:</strong> красное яблоко, карамель, какао</li>
+                <li><strong>Обжарка:</strong> средняя · 250 г</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card" data-event="bean_view" data-bean-name="guatemala-antigua" data-roast-level="medium">
+            <img class="bean-card__img" src="img/beans-medium.webp" alt="Зёрна средней обжарки, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <div class="course-card__meta">
+                <h3 class="card__title">Гватемала Антигуа</h3>
+                <span class="course-card__price">от 850 ₽</span>
+              </div>
+              <ul class="bean-specs">
+                <li><strong>Страна:</strong> Гватемала</li>
+                <li><strong>Обработка:</strong> мытая</li>
+                <li><strong>Вкус:</strong> какао, апельсин, жжёный сахар</li>
+                <li><strong>Обжарка:</strong> средняя · 250 г</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card" data-event="bean_view" data-bean-name="ethiopia-yirg" data-roast-level="light">
+            <img class="bean-card__img" src="img/beans-light.webp" alt="Зёрна светлой обжарки, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <div class="course-card__meta">
+                <h3 class="card__title">Эфиопия Иргачефф</h3>
+                <span class="course-card__price">от 990 ₽</span>
+              </div>
+              <ul class="bean-specs">
+                <li><strong>Страна:</strong> Эфиопия</li>
+                <li><strong>Обработка:</strong> мытая</li>
+                <li><strong>Вкус:</strong> жасмин, бергамот, лимонная цедра</li>
+                <li><strong>Обжарка:</strong> светлая · 250 г</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card" data-event="bean_view" data-bean-name="kenya-aa" data-roast-level="light">
+            <img class="bean-card__img" src="img/beans-light.webp" alt="Зёрна светлой обжарки, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <div class="course-card__meta">
+                <h3 class="card__title">Кения АА</h3>
+                <span class="course-card__price">от 1 050 ₽</span>
+              </div>
+              <ul class="bean-specs">
+                <li><strong>Страна:</strong> Кения</li>
+                <li><strong>Обработка:</strong> мытая</li>
+                <li><strong>Вкус:</strong> чёрная смородина, грейпфрут, чёрный чай</li>
+                <li><strong>Обжарка:</strong> светлая · 250 г</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="illustration-caption">Иллюстрации</p>
+      </div>
+    </section>
+
+    <section class="section" id="roast-guide">
+      <div class="container">
+        <div class="section__header">
+          <h2>Как выбрать обжарку</h2>
+          <p class="section__lead">Степень обжарки меняет баланс кислотности, сладости и горчинки в чашке.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="card">
+            <img class="bean-card__img" src="img/beans-light.webp" alt="Зёрна светлой обжарки, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <h3 class="card__title">Светлая обжарка</h3>
+              <p class="card__text">Яркие цветочные, цитрусовые и ягодные ноты, заметная кислинка. Подходит для воронки (ручного фильтра для пролива) и фильтр-кофе.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="bean-card__img" src="img/beans-medium.webp" alt="Зёрна средней обжарки, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <h3 class="card__title">Средняя обжарка</h3>
+              <p class="card__text">Сбалансированный вкус с нотами шоколада, орехов и карамели. Универсальна для эспрессо, капучино и домашней турки.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="bean-card__img" src="img/beans-dark.webp" alt="Зёрна тёмной обжарки с блестящей поверхностью, высыпанные из бумажного пакета" width="800" height="800" loading="lazy">
+            <div class="card__body">
+              <h3 class="card__title">Тёмная обжарка</h3>
+              <p class="card__text">Плотное тело, насыщенная горчинка, ноты тёмного шоколада и специй. Хорошо сочетается с молоком.</p>
+            </div>
+          </article>
+        </div>
+        <p class="illustration-caption">Иллюстрации</p>
+      </div>
+    </section>
+
+    <section class="cta-band" id="beans-order">
+      <div class="container cta-band__inner">
+        <div>
+          <h2 class="cta-band__title">Нужна помощь с выбором или хотите заказать зерно?</h2>
+          <p class="cta-band__text">Оставьте заявку на странице контактов — поможем подобрать сорт и помол под ваш способ заваривания.</p>
+        </div>
+        <a class="btn btn--primary hero__btn-main" href="contacts.html" data-event="cta_click" data-button-name="beans_order" data-page-section="beans">Заказать зерно</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__brand">Зерно 7</div>
+          <p class="site-footer__text">Кофейня, обжарка и школа бариста</p>
+          <p class="site-footer__text">614 101, г. Новоозёрск, пр. Обжарщиков, д. 7</p>
+          <p class="site-footer__text">Пн–Вс, 08:00–22:00</p>
+        </div>
+
+        <div>
+          <div class="site-footer__title">Контакты</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="tel:+79002070777" data-event="contact_click" data-contact-type="phone">+7 (900) 207-07-77</a></li>
+            <li><a class="site-footer__link" href="mailto:hello@zerno7.example" data-event="contact_click" data-contact-type="email">hello@zerno7.example</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="site-footer__title">Мы в соцсетях</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="https://www.instagram.com/zerno7_coffee/" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a></li>
+            <li><a class="site-footer__link" href="https://vk.com/zerno7_coffee" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a></li>
+            <li><a class="site-footer__link" href="https://t.me/zerno7_coffee" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__text">© ООО «Зерно Семь»</p>
+        <a class="site-footer__link" href="privacy.html">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/common.js" defer></script>
+</body>
+</html>
