@@ -13,6 +13,21 @@ function gtag() {
 /* Список UTM-меток, которые сохраняем между страницами */
 var Z7_UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
 
+/* Разрешённые параметры для событий по data-event (docs/data-schema.md) */
+var Z7_EVENT_PARAMS = {
+  cta_click: ["button_name", "page_section"],
+  view_course: ["course_name"],
+  select_course_date: ["course_name", "start_date"],
+  menu_filter: ["filter_value"],
+  bean_view: ["bean_name", "roast_level"],
+  promo_copy: ["promo_code"],
+  contact_click: ["contact_type"],
+  messenger_click: ["messenger"],
+  social_click: ["network", "page_section"],
+  map_open: ["map_service"],
+  gallery_view: ["photo_index"]
+};
+
 /* Читает UTM-метки из адреса и сохраняет непустые значения в sessionStorage */
 function saveUtmFromUrl() {
   var params = new URLSearchParams(window.location.search);
@@ -51,9 +66,11 @@ function handleEventClick(event) {
   var target = event.target;
   var el;
   var eventName;
+  var allowed;
   var params;
   var i;
   var attr;
+  var paramName;
 
   if (!target || !target.closest) {
     return;
@@ -69,11 +86,15 @@ function handleEventClick(event) {
     return;
   }
 
+  allowed = Z7_EVENT_PARAMS[eventName];
   params = {};
   for (i = 0; i < el.attributes.length; i += 1) {
     attr = el.attributes[i];
     if (attr.name.indexOf("data-") === 0 && attr.name !== "data-event") {
-      params[toSnakeParam(attr.name)] = attr.value.slice(0, 100);
+      paramName = toSnakeParam(attr.name);
+      if (allowed && allowed.indexOf(paramName) !== -1) {
+        params[paramName] = attr.value.slice(0, 100);
+      }
     }
   }
 
