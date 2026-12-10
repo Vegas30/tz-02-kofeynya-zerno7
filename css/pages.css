@@ -603,6 +603,10 @@
 }
 
 /* Страница зерна */
+[role="button"][data-event="bean_view"] {
+  cursor: pointer;
+}
+
 .bean-card__img {
   width: 100%;
   aspect-ratio: 1 / 1;

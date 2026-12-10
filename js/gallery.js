@@ -35,10 +35,30 @@ function initGallery() {
     }
   }
 
+  /* Делает фон неинтерактивным, пока открыто модальное окно */
+  function setBackgroundInert(isInert) {
+    var children = document.body.children;
+    var idx;
+    var node;
+
+    for (idx = 0; idx < children.length; idx += 1) {
+      node = children[idx];
+      if (node !== modal && node.tagName !== "SCRIPT") {
+        node.inert = isInert;
+        if (isInert) {
+          node.setAttribute("aria-hidden", "true");
+        } else {
+          node.removeAttribute("aria-hidden");
+        }
+      }
+    }
+  }
+
   /* Открывает модальное окно и переводит фокус на кнопку закрытия */
   function openModal(index, trigger) {
     lastTrigger = trigger;
     showSlide(index);
+    setBackgroundInert(true);
     modal.hidden = false;
     if (closeBtn) {
       closeBtn.focus();
@@ -49,7 +69,8 @@ function initGallery() {
   function closeModal() {
     modal.hidden = true;
     modalImg.src = "";
-    if (lastTrigger) {
+    setBackgroundInert(false);
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
     }
   }
@@ -85,11 +106,33 @@ function initGallery() {
   });
 
   document.addEventListener("keydown", function (event) {
+    var focusable;
+    var first;
+    var last;
+
     if (modal.hidden) {
       return;
     }
     if (event.key === "Escape") {
+      event.preventDefault();
       closeModal();
+    } else if (event.key === "Tab") {
+      focusable = modal.querySelectorAll("button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])");
+      if (!focusable.length) {
+        return;
+      }
+      first = focusable[0];
+      last = focusable[focusable.length - 1];
+
+      if (event.shiftKey) {
+        if (document.activeElement === first || !modal.contains(document.activeElement)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
     } else if (event.key === "ArrowLeft") {
       showSlide(currentIndex - 1);
     } else if (event.key === "ArrowRight") {

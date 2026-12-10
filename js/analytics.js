@@ -101,5 +101,30 @@ function handleEventClick(event) {
   window.Z7.track(eventName, params);
 }
 
+/* Запускает клик с клавиатуры (Enter или Space) для интерактивных элементов с role="button" */
+function handleEventKeydown(event) {
+  var target = event.target;
+  var el;
+
+  if (event.key !== "Enter" && event.key !== " ") {
+    return;
+  }
+  if (!target || !target.closest) {
+    return;
+  }
+
+  el = target.closest('[role="button"][data-event]');
+  if (!el) {
+    return;
+  }
+  if (el.tagName === "BUTTON" || el.tagName === "A") {
+    return;
+  }
+
+  event.preventDefault();
+  el.click();
+}
+
 saveUtmFromUrl();
 document.addEventListener("click", handleEventClick);
+document.addEventListener("keydown", handleEventKeydown);

@@ -256,20 +256,6 @@
           </figure>
         </div>
       </div>
-
-      <div class="gallery-modal" id="gallery-modal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии класса" hidden>
-        <div class="gallery-modal__dialog">
-          <img class="gallery-modal__img" id="gallery-modal-img" src="img/class-01.webp" alt="Просмотр фотографии класса" width="1200" height="800" loading="lazy">
-          <p class="gallery-modal__caption" id="gallery-modal-caption"></p>
-          <div class="gallery-modal__controls">
-            <div>
-              <button type="button" class="btn btn--secondary" id="gallery-prev">Назад</button>
-              <button type="button" class="btn btn--secondary" id="gallery-next">Вперёд</button>
-            </div>
-            <button type="button" class="btn btn--primary" id="gallery-close">Закрыть</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="cta-band" id="repeat-cta">
@@ -317,6 +303,20 @@
       </div>
     </div>
   </footer>
+
+  <div class="gallery-modal" id="gallery-modal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии класса" hidden>
+    <div class="gallery-modal__dialog">
+      <img class="gallery-modal__img" id="gallery-modal-img" src="img/class-01.webp" alt="Просмотр фотографии класса" width="1200" height="800" loading="lazy">
+      <p class="gallery-modal__caption" id="gallery-modal-caption"></p>
+      <div class="gallery-modal__controls">
+        <div>
+          <button type="button" class="btn btn--secondary" id="gallery-prev">Назад</button>
+          <button type="button" class="btn btn--secondary" id="gallery-next">Вперёд</button>
+        </div>
+        <button type="button" class="btn btn--primary" id="gallery-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
 
   <script src="js/data.js" defer></script>
   <script src="js/analytics.js" defer></script>
