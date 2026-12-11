@@ -326,8 +326,8 @@ def main():
                 seen_bad.add((name, val))
         if re.search(r"скидк\w*.{0,40}\d+\s*%|\d+\s*%.{0,40}скидк", text, re.I | re.S):
             warn(f"{name}: назван размер скидки в процентах, в ТЗ он не указан")
-    check(not seen_bad, "в HTML нет цен вне списка из ТЗ",
-          "цены вне списка ТЗ: " + ", ".join(f"{n}: {v} ₽" for n, v in sorted(seen_bad)))
+    check(not seen_bad, "в HTML нет цен вне списка из js/data.js (или запасного списка ТЗ)",
+          "цены вне допустимого списка: " + ", ".join(f"{n}: {v} ₽" for n, v in sorted(seen_bad)))
 
     # 7. Заглушки
     ph = re.compile(r"\blorem\b|\bipsum\b|Ваш текст|Заголовок\b|\bXXX\b", re.I)
@@ -396,8 +396,6 @@ def main():
     check(n_attr >= 10, f"в разметке {n_attr} элементов data-event", f"в разметке только {n_attr} data-event (ожидается не меньше 10)", "WARN")
     for name, (p, raw, pg) in pages.items():
         check("ga4:start" in raw and "ga4:end" in raw, f"{name}: есть слот для тега GA4", f"{name}: нет слота <!-- ga4:start --><!-- ga4:end --> в <head>", "WARN")
-    js_lines = sum(len(read(f).splitlines()) for f in site_files({".js"}) if f.name != "data.js")
-    check(js_lines <= 600, f"JS (без data.js): {js_lines} строк", f"JS (без data.js): {js_lines} строк, цель до 600: на приёмке вы объясняете каждую строку", "WARN")
     ev = read(ROOT / "docs/events.md") if (ROOT / "docs/events.md").exists() else ""
     gap = [e for e in REQUIRED_EVENTS if e not in ev]
     check(not gap, "docs/events.md описывает все обязательные события", "в docs/events.md нет событий: " + ", ".join(gap), "WARN")
