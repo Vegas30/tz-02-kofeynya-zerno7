@@ -3,6 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <script>
+    /* На file:// убираем <base href="/">, чтобы локальное открытие работало без сервера; на HTTP/HTTPS обновляем якорную skip-link */
+    if (window.location.protocol === "file:") {
+      var baseEl = document.querySelector("base");
+      if (baseEl) {
+        baseEl.parentNode.removeChild(baseEl);
+      }
+    } else {
+      document.addEventListener("DOMContentLoaded", function () {
+        var skip = document.querySelector(".skip-link");
+        if (skip) {
+          skip.setAttribute("href", window.location.pathname + window.location.search + "#main");
+        }
+      });
+    }
+  </script>
   <title>Страница не найдена (404) — Зерно 7</title>
   <meta name="description" content="Страница не найдена (ошибка 404). Вернитесь на главную страницу кофейни и школы бариста «Зерно 7».">
   <meta property="og:type" content="website">
