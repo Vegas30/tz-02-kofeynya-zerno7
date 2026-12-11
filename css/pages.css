@@ -539,6 +539,11 @@
   border-radius: var(--radius-md);
 }
 
+.menu-item > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
 .menu-item[hidden] {
   display: none;
 }
@@ -548,6 +553,8 @@
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .menu-item__meta {
@@ -557,6 +564,7 @@
 }
 
 .menu-item__price {
+  flex-shrink: 0;
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
