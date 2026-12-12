@@ -135,6 +135,10 @@
   font-size: 0.9375rem;
 }
 
+#courses .card__footer .btn {
+  width: 100%;
+}
+
 /* Преподаватели */
 .teacher-card__media {
   width: 100%;
