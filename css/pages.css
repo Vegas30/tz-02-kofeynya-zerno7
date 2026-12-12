@@ -109,10 +109,30 @@
   font-weight: 600;
 }
 
+.card__text + .course-card__meta {
+  margin-top: auto;
+}
+
+.course-card__meta + .card__footer {
+  margin-top: 0;
+}
+
 .course-card__price {
   font-family: var(--font-heading);
   font-size: 1.125rem;
   color: var(--color-coffee);
+  white-space: nowrap;
+}
+
+#courses .course-card__meta {
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+#courses .course-card__price {
+  font-size: 0.9375rem;
 }
 
 /* Преподаватели */
