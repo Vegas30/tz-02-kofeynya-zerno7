@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "fetchTime": "2026-12-11T12:15:09.667Z",
+      "lighthouseVersion": "13.8.0",
+      "runtimeError": null,
+      "warnings": [],
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "seo": 100
+      }
+    },
+    {
+      "run": 2,
+      "fetchTime": "2026-12-11T12:15:17.578Z",
+      "lighthouseVersion": "13.8.0",
+      "runtimeError": null,
+      "warnings": [],
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "seo": 100
+      }
+    },
+    {
+      "run": 3,
+      "fetchTime": "2026-12-11T12:15:25.343Z",
+      "lighthouseVersion": "13.8.0",
+      "runtimeError": null,
+      "warnings": [],
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "seo": 100
+      }
+    }
+  ],
+  "local_only": true,
+  "url": "http://127.0.0.1:44981/index.html",
+  "commit": "b9307fb",
+  "independent_rerun": true,
+  "median": {
+    "performance": 92,
+    "accessibility": 100,
+    "seo": 100
+  }
+}
