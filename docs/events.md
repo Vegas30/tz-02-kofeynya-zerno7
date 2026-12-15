@@ -26,7 +26,7 @@ tags: [analytics, events, zerno7]
 | 16 | `messenger_click` (ключевое) | своё | `contacts.html:176, 177` | `messenger`: `"telegram"` / `"whatsapp"` | `data-event` |
 | 17 | `social_click` | своё | `index.html:293–295` (подвал на всех страницах), `thanks.html:103–105` | `network`: `"instagram"`, `page_section`: `"footer"` / `"thanks"` | `data-event` |
 | 18 | `form_error` | своё | `js/form.js:195, 255` (диспетчер `js/analytics.js:61`) | `field_name`: `"phone"`, `error_type`: `"format"` | `Z7.track` |
-| 19 | `map_open` (по выбору) | своё | `menu.html:188` | `map_service`: `"yandex"` | `data-event` |
+| 19 | `map_open` (по выбору) | своё | `index.html:267`, `menu.html:188`, `contacts.html:190` | `map_service`: `"yandex"` | `data-event` |
 | 20 | `gallery_view` (по выбору) | своё | `index.html:217, 224, 231, 238, 245, 252` | `photo_index`: `"1"` | `data-event` |
 
 ## Автособытия GA4 (6)
