@@ -1,0 +1,555 @@
+[PASS] Файл index.html на месте
+[PASS] Файл courses.html на месте
+[PASS] Файл menu.html на месте
+[PASS] Файл beans.html на месте
+[PASS] Файл latte-guide.html на месте
+[PASS] Файл contacts.html на месте
+[PASS] Файл thanks.html на месте
+[PASS] Файл privacy.html на месте
+[PASS] Файл 404.html на месте
+[PASS] Файл README.md на месте
+[PASS] Файл js/data.js на месте
+[PASS] Файл js/analytics.js на месте
+[PASS] Файл js/form.js на месте
+[PASS] Файл docs/prompts.md на месте
+[PASS] Файл docs/quiz.md на месте
+[PASS] Файл docs/images.md на месте
+[PASS] Файл docs/events.md на месте
+[PASS] files/program-barista.pdf на месте
+[PASS] courses: есть ссылка на program-barista.pdf
+[PASS] latte-guide: есть ссылка на PDF гида
+[PASS] index: 16 изображений (галерея 6–8)
+[PASS] index: lang=ru
+[PASS] index: есть <title>
+[PASS] index: есть meta description
+[PASS] index: есть og:title
+[PASS] index: есть og:description
+[PASS] index: есть og:image
+[PASS] index: подключён favicon
+[PASS] index: есть meta viewport
+[PASS] index: один <h1>
+[PASS] courses: lang=ru
+[PASS] courses: есть <title>
+[PASS] courses: есть meta description
+[PASS] courses: есть og:title
+[PASS] courses: есть og:description
+[PASS] courses: есть og:image
+[PASS] courses: подключён favicon
+[PASS] courses: есть meta viewport
+[PASS] courses: один <h1>
+[PASS] menu: lang=ru
+[PASS] menu: есть <title>
+[PASS] menu: есть meta description
+[PASS] menu: есть og:title
+[PASS] menu: есть og:description
+[PASS] menu: есть og:image
+[PASS] menu: подключён favicon
+[PASS] menu: есть meta viewport
+[PASS] menu: один <h1>
+[PASS] beans: lang=ru
+[PASS] beans: есть <title>
+[PASS] beans: есть meta description
+[PASS] beans: есть og:title
+[PASS] beans: есть og:description
+[PASS] beans: есть og:image
+[PASS] beans: подключён favicon
+[PASS] beans: есть meta viewport
+[PASS] beans: один <h1>
+[PASS] latte-guide: lang=ru
+[PASS] latte-guide: есть <title>
+[PASS] latte-guide: есть meta description
+[PASS] latte-guide: есть og:title
+[PASS] latte-guide: есть og:description
+[PASS] latte-guide: есть og:image
+[PASS] latte-guide: подключён favicon
+[PASS] latte-guide: есть meta viewport
+[PASS] latte-guide: один <h1>
+[PASS] contacts: lang=ru
+[PASS] contacts: есть <title>
+[PASS] contacts: есть meta description
+[PASS] contacts: есть og:title
+[PASS] contacts: есть og:description
+[PASS] contacts: есть og:image
+[PASS] contacts: подключён favicon
+[PASS] contacts: есть meta viewport
+[PASS] contacts: один <h1>
+[PASS] thanks: lang=ru
+[PASS] thanks: есть <title>
+[PASS] thanks: есть meta description
+[PASS] thanks: есть og:title
+[PASS] thanks: есть og:description
+[PASS] thanks: есть og:image
+[PASS] thanks: подключён favicon
+[PASS] thanks: есть meta viewport
+[PASS] thanks: один <h1>
+[PASS] privacy: lang=ru
+[PASS] privacy: есть <title>
+[PASS] privacy: есть meta description
+[PASS] privacy: есть og:title
+[PASS] privacy: есть og:description
+[PASS] privacy: есть og:image
+[PASS] privacy: подключён favicon
+[PASS] privacy: есть meta viewport
+[PASS] privacy: один <h1>
+[PASS] 404: lang=ru
+[PASS] 404: есть <title>
+[PASS] 404: есть meta description
+[PASS] 404: есть og:title
+[PASS] 404: есть og:description
+[PASS] 404: есть og:image
+[PASS] 404: подключён favicon
+[PASS] 404: есть meta viewport
+[PASS] 404: один <h1>
+[PASS] title уникальны на каждой странице
+[PASS] description уникальны на каждой странице
+[PASS] index: текущий пункт меню выделен
+[PASS] courses: текущий пункт меню выделен
+[PASS] menu: текущий пункт меню выделен
+[PASS] beans: текущий пункт меню выделен
+[PASS] contacts: текущий пункт меню выделен
+[PASS] <header> одинаков на всех страницах
+[PASS] <footer> одинаков на всех страницах
+[PASS] contacts: есть форма
+[PASS] contacts: есть флажок согласия
+[PASS] флажок согласия по умолчанию снят
+[PASS] флажок согласия обязателен (required)
+[PASS] в форме есть ссылка на privacy.html
+[PASS] в форме есть все поля из ТЗ 6.3
+[PASS] index: нет type="module"
+[PASS] index: нет type="module"
+[PASS] index: нет type="module"
+[PASS] index: скрипт js/data.js найден
+[PASS] index: нет type="module"
+[PASS] index: скрипт js/analytics.js найден
+[PASS] index: нет type="module"
+[PASS] index: скрипт js/common.js найден
+[PASS] index: нет type="module"
+[PASS] index: скрипт js/quiz.js найден
+[PASS] index: нет type="module"
+[PASS] index: скрипт js/gallery.js найден
+[PASS] index: img/favicon.svg найден
+[PASS] index: css/tokens.css найден
+[PASS] index: css/base.css найден
+[PASS] index: css/components.css найден
+[PASS] index: css/pages.css найден
+[PASS] index: ссылка index.html ведёт на файл
+[PASS] index: ссылка courses.html ведёт на файл
+[PASS] index: ссылка menu.html ведёт на файл
+[PASS] index: ссылка beans.html ведёт на файл
+[PASS] index: ссылка contacts.html ведёт на файл
+[PASS] index: ссылка contacts.html ведёт на файл
+[PASS] index: ссылка contacts.html?course=barista_basic ведёт на файл
+[PASS] index: ссылка courses.html#course-barista_basic ведёт на файл
+[PASS] index: ссылка courses.html#course-latte_art ведёт на файл
+[PASS] index: ссылка courses.html#course-alternative ведёт на файл
+[PASS] index: ссылка courses.html#course-corporate ведёт на файл
+[PASS] index: ссылка courses.html ведёт на файл
+[PASS] index: ссылка contacts.html ведёт на файл
+[PASS] index: ссылка privacy.html ведёт на файл
+[PASS] courses: нет type="module"
+[PASS] courses: нет type="module"
+[PASS] courses: нет type="module"
+[PASS] courses: скрипт js/data.js найден
+[PASS] courses: нет type="module"
+[PASS] courses: скрипт js/analytics.js найден
+[PASS] courses: нет type="module"
+[PASS] courses: скрипт js/common.js найден
+[PASS] courses: нет type="module"
+[PASS] courses: скрипт js/courses.js найден
+[PASS] courses: img/favicon.svg найден
+[PASS] courses: css/tokens.css найден
+[PASS] courses: css/base.css найден
+[PASS] courses: css/components.css найден
+[PASS] courses: css/pages.css найден
+[PASS] courses: ссылка index.html ведёт на файл
+[PASS] courses: ссылка courses.html ведёт на файл
+[PASS] courses: ссылка menu.html ведёт на файл
+[PASS] courses: ссылка beans.html ведёт на файл
+[PASS] courses: ссылка contacts.html ведёт на файл
+[PASS] courses: ссылка contacts.html ведёт на файл
+[PASS] courses: ссылка contacts.html ведёт на файл
+[PASS] courses: ссылка files/program-barista.pdf ведёт на файл
+[PASS] courses: ссылка privacy.html ведёт на файл
+[PASS] menu: нет type="module"
+[PASS] menu: нет type="module"
+[PASS] menu: нет type="module"
+[PASS] menu: скрипт js/data.js найден
+[PASS] menu: нет type="module"
+[PASS] menu: скрипт js/analytics.js найден
+[PASS] menu: нет type="module"
+[PASS] menu: скрипт js/common.js найден
+[PASS] menu: нет type="module"
+[PASS] menu: скрипт js/menu.js найден
+[PASS] menu: img/favicon.svg найден
+[PASS] menu: css/tokens.css найден
+[PASS] menu: css/base.css найден
+[PASS] menu: css/components.css найден
+[PASS] menu: css/pages.css найден
+[PASS] menu: ссылка index.html ведёт на файл
+[PASS] menu: ссылка courses.html ведёт на файл
+[PASS] menu: ссылка menu.html ведёт на файл
+[PASS] menu: ссылка beans.html ведёт на файл
+[PASS] menu: ссылка contacts.html ведёт на файл
+[PASS] menu: ссылка contacts.html ведёт на файл
+[PASS] menu: ссылка privacy.html ведёт на файл
+[PASS] beans: нет type="module"
+[PASS] beans: нет type="module"
+[PASS] beans: нет type="module"
+[PASS] beans: скрипт js/data.js найден
+[PASS] beans: нет type="module"
+[PASS] beans: скрипт js/analytics.js найден
+[PASS] beans: нет type="module"
+[PASS] beans: скрипт js/common.js найден
+[PASS] beans: img/favicon.svg найден
+[PASS] beans: css/tokens.css найден
+[PASS] beans: css/base.css найден
+[PASS] beans: css/components.css найден
+[PASS] beans: css/pages.css найден
+[PASS] beans: ссылка index.html ведёт на файл
+[PASS] beans: ссылка courses.html ведёт на файл
+[PASS] beans: ссылка menu.html ведёт на файл
+[PASS] beans: ссылка beans.html ведёт на файл
+[PASS] beans: ссылка contacts.html ведёт на файл
+[PASS] beans: ссылка contacts.html ведёт на файл
+[PASS] beans: ссылка contacts.html ведёт на файл
+[PASS] beans: ссылка privacy.html ведёт на файл
+[PASS] latte-guide: нет type="module"
+[PASS] latte-guide: нет type="module"
+[PASS] latte-guide: нет type="module"
+[PASS] latte-guide: скрипт js/data.js найден
+[PASS] latte-guide: нет type="module"
+[PASS] latte-guide: скрипт js/analytics.js найден
+[PASS] latte-guide: нет type="module"
+[PASS] latte-guide: скрипт js/common.js найден
+[PASS] latte-guide: нет type="module"
+[PASS] latte-guide: скрипт js/guide.js найден
+[PASS] latte-guide: img/favicon.svg найден
+[PASS] latte-guide: css/tokens.css найден
+[PASS] latte-guide: css/base.css найден
+[PASS] latte-guide: css/components.css найден
+[PASS] latte-guide: css/pages.css найден
+[PASS] latte-guide: ссылка index.html ведёт на файл
+[PASS] latte-guide: ссылка courses.html ведёт на файл
+[PASS] latte-guide: ссылка menu.html ведёт на файл
+[PASS] latte-guide: ссылка beans.html ведёт на файл
+[PASS] latte-guide: ссылка contacts.html ведёт на файл
+[PASS] latte-guide: ссылка contacts.html ведёт на файл
+[PASS] latte-guide: ссылка files/latte-guide.pdf ведёт на файл
+[PASS] latte-guide: ссылка contacts.html?course=latte_art ведёт на файл
+[PASS] latte-guide: ссылка privacy.html ведёт на файл
+[PASS] contacts: нет type="module"
+[PASS] contacts: нет type="module"
+[PASS] contacts: нет type="module"
+[PASS] contacts: скрипт js/data.js найден
+[PASS] contacts: нет type="module"
+[PASS] contacts: скрипт js/analytics.js найден
+[PASS] contacts: нет type="module"
+[PASS] contacts: скрипт js/common.js найден
+[PASS] contacts: нет type="module"
+[PASS] contacts: скрипт js/form.js найден
+[PASS] contacts: img/favicon.svg найден
+[PASS] contacts: css/tokens.css найден
+[PASS] contacts: css/base.css найден
+[PASS] contacts: css/components.css найден
+[PASS] contacts: css/pages.css найден
+[PASS] contacts: ссылка index.html ведёт на файл
+[PASS] contacts: ссылка courses.html ведёт на файл
+[PASS] contacts: ссылка menu.html ведёт на файл
+[PASS] contacts: ссылка beans.html ведёт на файл
+[PASS] contacts: ссылка contacts.html ведёт на файл
+[PASS] contacts: ссылка contacts.html ведёт на файл
+[PASS] contacts: ссылка privacy.html ведёт на файл
+[PASS] contacts: ссылка privacy.html ведёт на файл
+[PASS] thanks: нет type="module"
+[PASS] thanks: нет type="module"
+[PASS] thanks: нет type="module"
+[PASS] thanks: скрипт js/data.js найден
+[PASS] thanks: нет type="module"
+[PASS] thanks: скрипт js/analytics.js найден
+[PASS] thanks: нет type="module"
+[PASS] thanks: скрипт js/common.js найден
+[PASS] thanks: нет type="module"
+[PASS] thanks: скрипт js/thanks.js найден
+[PASS] thanks: img/favicon.svg найден
+[PASS] thanks: css/tokens.css найден
+[PASS] thanks: css/base.css найден
+[PASS] thanks: css/components.css найден
+[PASS] thanks: css/pages.css найден
+[PASS] thanks: ссылка index.html ведёт на файл
+[PASS] thanks: ссылка courses.html ведёт на файл
+[PASS] thanks: ссылка menu.html ведёт на файл
+[PASS] thanks: ссылка beans.html ведёт на файл
+[PASS] thanks: ссылка contacts.html ведёт на файл
+[PASS] thanks: ссылка contacts.html ведёт на файл
+[PASS] thanks: ссылка contacts.html ведёт на файл
+[PASS] thanks: ссылка index.html ведёт на файл
+[PASS] thanks: ссылка courses.html ведёт на файл
+[PASS] thanks: ссылка privacy.html ведёт на файл
+[PASS] privacy: нет type="module"
+[PASS] privacy: нет type="module"
+[PASS] privacy: нет type="module"
+[PASS] privacy: скрипт js/data.js найден
+[PASS] privacy: нет type="module"
+[PASS] privacy: скрипт js/analytics.js найден
+[PASS] privacy: нет type="module"
+[PASS] privacy: скрипт js/common.js найден
+[PASS] privacy: img/favicon.svg найден
+[PASS] privacy: css/tokens.css найден
+[PASS] privacy: css/base.css найден
+[PASS] privacy: css/components.css найден
+[PASS] privacy: css/pages.css найден
+[PASS] privacy: ссылка index.html ведёт на файл
+[PASS] privacy: ссылка courses.html ведёт на файл
+[PASS] privacy: ссылка menu.html ведёт на файл
+[PASS] privacy: ссылка beans.html ведёт на файл
+[PASS] privacy: ссылка contacts.html ведёт на файл
+[PASS] privacy: ссылка contacts.html ведёт на файл
+[PASS] privacy: ссылка contacts.html ведёт на файл
+[PASS] privacy: ссылка privacy.html ведёт на файл
+[PASS] 404: нет type="module"
+[PASS] 404: нет type="module"
+[PASS] 404: нет type="module"
+[PASS] 404: нет type="module"
+[PASS] 404: скрипт js/data.js найден
+[PASS] 404: нет type="module"
+[PASS] 404: скрипт js/analytics.js найден
+[PASS] 404: нет type="module"
+[PASS] 404: скрипт js/common.js найден
+[PASS] 404: img/favicon.svg найден
+[PASS] 404: css/tokens.css найден
+[PASS] 404: css/base.css найден
+[PASS] 404: css/components.css найден
+[PASS] 404: css/pages.css найден
+[PASS] 404: ссылка index.html ведёт на файл
+[PASS] 404: ссылка courses.html ведёт на файл
+[PASS] 404: ссылка menu.html ведёт на файл
+[PASS] 404: ссылка beans.html ведёт на файл
+[PASS] 404: ссылка contacts.html ведёт на файл
+[PASS] 404: ссылка contacts.html ведёт на файл
+[PASS] 404: ссылка index.html ведёт на файл
+[PASS] 404: ссылка courses.html ведёт на файл
+[PASS] 404: ссылка contacts.html ведёт на файл
+[PASS] 404: ссылка privacy.html ведёт на файл
+[PASS] analytics.js: нет fetch локальных JSON
+[PASS] common.js: нет fetch локальных JSON
+[PASS] courses.js: нет fetch локальных JSON
+[PASS] data.js: нет fetch локальных JSON
+[PASS] form.js: нет fetch локальных JSON
+[PASS] gallery.js: нет fetch локальных JSON
+[PASS] guide.js: нет fetch локальных JSON
+[PASS] menu.js: нет fetch локальных JSON
+[PASS] quiz.js: нет fetch локальных JSON
+[PASS] thanks.js: нет fetch локальных JSON
+[PASS] в HTML нет цен вне списка из js/data.js (или запасного списка ТЗ)
+[PASS] нет заглушек (Lorem ipsum, «Заголовок», «Ваш текст»)
+[PASS] index: у img/favicon.svg есть alt
+[PASS] index: изображение img/favicon.svg найдено
+[PASS] index: у img/hero.webp есть alt
+[PASS] index: изображение img/hero.webp найдено
+[PASS] index: у img/course-barista.webp есть alt
+[PASS] index: изображение img/course-barista.webp найдено
+[PASS] index: у img/course-latte-art.webp есть alt
+[PASS] index: изображение img/course-latte-art.webp найдено
+[PASS] index: у img/course-alternative.webp есть alt
+[PASS] index: изображение img/course-alternative.webp найдено
+[PASS] index: у img/course-corporate.webp есть alt
+[PASS] index: изображение img/course-corporate.webp найдено
+[PASS] index: у img/teacher-01.webp есть alt
+[PASS] index: изображение img/teacher-01.webp найдено
+[PASS] index: у img/teacher-02.webp есть alt
+[PASS] index: изображение img/teacher-02.webp найдено
+[PASS] index: у img/teacher-03.webp есть alt
+[PASS] index: изображение img/teacher-03.webp найдено
+[PASS] index: у img/class-01.webp есть alt
+[PASS] index: изображение img/class-01.webp найдено
+[PASS] index: у img/class-02.webp есть alt
+[PASS] index: изображение img/class-02.webp найдено
+[PASS] index: у img/class-03.webp есть alt
+[PASS] index: изображение img/class-03.webp найдено
+[PASS] index: у img/class-04.webp есть alt
+[PASS] index: изображение img/class-04.webp найдено
+[PASS] index: у img/class-05.webp есть alt
+[PASS] index: изображение img/class-05.webp найдено
+[PASS] index: у img/class-06.webp есть alt
+[PASS] index: изображение img/class-06.webp найдено
+[PASS] index: у img/class-01.webp есть alt
+[PASS] index: изображение img/class-01.webp найдено
+[PASS] courses: у img/favicon.svg есть alt
+[PASS] courses: изображение img/favicon.svg найдено
+[PASS] courses: у img/course-barista.webp есть alt
+[PASS] courses: изображение img/course-barista.webp найдено
+[PASS] courses: у img/course-latte-art.webp есть alt
+[PASS] courses: изображение img/course-latte-art.webp найдено
+[PASS] courses: у img/course-alternative.webp есть alt
+[PASS] courses: изображение img/course-alternative.webp найдено
+[PASS] courses: у img/course-corporate.webp есть alt
+[PASS] courses: изображение img/course-corporate.webp найдено
+[PASS] menu: у img/favicon.svg есть alt
+[PASS] menu: изображение img/favicon.svg найдено
+[PASS] menu: у img/cafe-interior.webp есть alt
+[PASS] menu: изображение img/cafe-interior.webp найдено
+[PASS] beans: у img/favicon.svg есть alt
+[PASS] beans: изображение img/favicon.svg найдено
+[PASS] beans: у img/roastery.webp есть alt
+[PASS] beans: изображение img/roastery.webp найдено
+[PASS] beans: у img/beans-medium.webp есть alt
+[PASS] beans: изображение img/beans-medium.webp найдено
+[PASS] beans: у img/beans-dark.webp есть alt
+[PASS] beans: изображение img/beans-dark.webp найдено
+[PASS] beans: у img/beans-medium.webp есть alt
+[PASS] beans: изображение img/beans-medium.webp найдено
+[PASS] beans: у img/beans-medium.webp есть alt
+[PASS] beans: изображение img/beans-medium.webp найдено
+[PASS] beans: у img/beans-light.webp есть alt
+[PASS] beans: изображение img/beans-light.webp найдено
+[PASS] beans: у img/beans-light.webp есть alt
+[PASS] beans: изображение img/beans-light.webp найдено
+[PASS] beans: у img/beans-light.webp есть alt
+[PASS] beans: изображение img/beans-light.webp найдено
+[PASS] beans: у img/beans-medium.webp есть alt
+[PASS] beans: изображение img/beans-medium.webp найдено
+[PASS] beans: у img/beans-dark.webp есть alt
+[PASS] beans: изображение img/beans-dark.webp найдено
+[PASS] latte-guide: у img/favicon.svg есть alt
+[PASS] latte-guide: изображение img/favicon.svg найдено
+[PASS] latte-guide: у img/guide-step-1.webp есть alt
+[PASS] latte-guide: изображение img/guide-step-1.webp найдено
+[PASS] latte-guide: у img/guide-step-2.webp есть alt
+[PASS] latte-guide: изображение img/guide-step-2.webp найдено
+[PASS] latte-guide: у img/guide-step-3.webp есть alt
+[PASS] latte-guide: изображение img/guide-step-3.webp найдено
+[PASS] latte-guide: у img/guide-step-4.webp есть alt
+[PASS] latte-guide: изображение img/guide-step-4.webp найдено
+[PASS] latte-guide: у img/guide-step-5.webp есть alt
+[PASS] latte-guide: изображение img/guide-step-5.webp найдено
+[PASS] contacts: у img/favicon.svg есть alt
+[PASS] contacts: изображение img/favicon.svg найдено
+[PASS] contacts: у img/cafe-interior.webp есть alt
+[PASS] contacts: изображение img/cafe-interior.webp найдено
+[PASS] thanks: у img/favicon.svg есть alt
+[PASS] thanks: изображение img/favicon.svg найдено
+[PASS] privacy: у img/favicon.svg есть alt
+[PASS] privacy: изображение img/favicon.svg найдено
+[PASS] 404: у img/favicon.svg есть alt
+[PASS] 404: изображение img/favicon.svg найдено
+[PASS] img/beans-dark.webp: формат допустим
+[PASS] img/beans-dark.webp: 167 КБ ≤ 300
+[PASS] img/beans-dark.webp: источник указан в docs/images.md
+[PASS] img/beans-light.webp: формат допустим
+[PASS] img/beans-light.webp: 172 КБ ≤ 300
+[PASS] img/beans-light.webp: источник указан в docs/images.md
+[PASS] img/beans-medium.webp: формат допустим
+[PASS] img/beans-medium.webp: 172 КБ ≤ 300
+[PASS] img/beans-medium.webp: источник указан в docs/images.md
+[PASS] img/cafe-interior.webp: формат допустим
+[PASS] img/cafe-interior.webp: 121 КБ ≤ 300
+[PASS] img/cafe-interior.webp: источник указан в docs/images.md
+[PASS] img/class-01.webp: формат допустим
+[PASS] img/class-01.webp: 143 КБ ≤ 300
+[PASS] img/class-01.webp: источник указан в docs/images.md
+[PASS] img/class-02.webp: формат допустим
+[PASS] img/class-02.webp: 113 КБ ≤ 300
+[PASS] img/class-02.webp: источник указан в docs/images.md
+[PASS] img/class-03.webp: формат допустим
+[PASS] img/class-03.webp: 81 КБ ≤ 300
+[PASS] img/class-03.webp: источник указан в docs/images.md
+[PASS] img/class-04.webp: формат допустим
+[PASS] img/class-04.webp: 116 КБ ≤ 300
+[PASS] img/class-04.webp: источник указан в docs/images.md
+[PASS] img/class-05.webp: формат допустим
+[PASS] img/class-05.webp: 177 КБ ≤ 300
+[PASS] img/class-05.webp: источник указан в docs/images.md
+[PASS] img/class-06.webp: формат допустим
+[PASS] img/class-06.webp: 124 КБ ≤ 300
+[PASS] img/class-06.webp: источник указан в docs/images.md
+[PASS] img/course-alternative.webp: формат допустим
+[PASS] img/course-alternative.webp: 85 КБ ≤ 300
+[PASS] img/course-alternative.webp: источник указан в docs/images.md
+[PASS] img/course-barista.webp: формат допустим
+[PASS] img/course-barista.webp: 83 КБ ≤ 300
+[PASS] img/course-barista.webp: источник указан в docs/images.md
+[PASS] img/course-corporate.webp: формат допустим
+[PASS] img/course-corporate.webp: 136 КБ ≤ 300
+[PASS] img/course-corporate.webp: источник указан в docs/images.md
+[PASS] img/course-latte-art.webp: формат допустим
+[PASS] img/course-latte-art.webp: 71 КБ ≤ 300
+[PASS] img/course-latte-art.webp: источник указан в docs/images.md
+[PASS] img/guide-step-1.webp: формат допустим
+[PASS] img/guide-step-1.webp: 56 КБ ≤ 300
+[PASS] img/guide-step-1.webp: источник указан в docs/images.md
+[PASS] img/guide-step-2.webp: формат допустим
+[PASS] img/guide-step-2.webp: 70 КБ ≤ 300
+[PASS] img/guide-step-2.webp: источник указан в docs/images.md
+[PASS] img/guide-step-3.webp: формат допустим
+[PASS] img/guide-step-3.webp: 73 КБ ≤ 300
+[PASS] img/guide-step-3.webp: источник указан в docs/images.md
+[PASS] img/guide-step-4.webp: формат допустим
+[PASS] img/guide-step-4.webp: 70 КБ ≤ 300
+[PASS] img/guide-step-4.webp: источник указан в docs/images.md
+[PASS] img/guide-step-5.webp: формат допустим
+[PASS] img/guide-step-5.webp: 62 КБ ≤ 300
+[PASS] img/guide-step-5.webp: источник указан в docs/images.md
+[PASS] img/hero.webp: формат допустим
+[PASS] img/hero.webp: 125 КБ ≤ 300
+[PASS] img/hero.webp: источник указан в docs/images.md
+[PASS] img/og-beans.jpg: формат допустим
+[PASS] img/og-beans.jpg: 114 КБ ≤ 300
+[PASS] img/og-beans.jpg: источник указан в docs/images.md
+[PASS] img/og-latte-guide.jpg: формат допустим
+[PASS] img/og-latte-guide.jpg: 86 КБ ≤ 300
+[PASS] img/og-latte-guide.jpg: источник указан в docs/images.md
+[PASS] img/og-main.jpg: формат допустим
+[PASS] img/og-main.jpg: 93 КБ ≤ 300
+[PASS] img/og-main.jpg: источник указан в docs/images.md
+[PASS] img/roastery.webp: формат допустим
+[PASS] img/roastery.webp: 160 КБ ≤ 300
+[PASS] img/roastery.webp: источник указан в docs/images.md
+[PASS] img/teacher-01.webp: формат допустим
+[PASS] img/teacher-01.webp: 79 КБ ≤ 300
+[PASS] img/teacher-01.webp: источник указан в docs/images.md
+[PASS] img/teacher-02.webp: формат допустим
+[PASS] img/teacher-02.webp: 71 КБ ≤ 300
+[PASS] img/teacher-02.webp: источник указан в docs/images.md
+[PASS] img/teacher-03.webp: формат допустим
+[PASS] img/teacher-03.webp: 83 КБ ≤ 300
+[PASS] img/teacher-03.webp: источник указан в docs/images.md
+[PASS] og:image og-main.jpg: 1200×630
+[PASS] og:image og-beans.jpg: 1200×630
+[PASS] og:image og-latte-guide.jpg: 1200×630
+[PASS] все 12 обязательных событий найдены в коде
+[PASS] события «по выбору» есть (map_open, gallery_view)
+[PASS] analytics.js: заглушка gtag и dataLayer
+[PASS] analytics.js сохраняет UTM в sessionStorage
+[PASS] gtag('event') вызывается только в js/analytics.js
+[PASS] в разметке 109 элементов data-event
+[PASS] index: есть слот для тега GA4
+[PASS] courses: есть слот для тега GA4
+[PASS] menu: есть слот для тега GA4
+[PASS] beans: есть слот для тега GA4
+[PASS] latte-guide: есть слот для тега GA4
+[PASS] contacts: есть слот для тега GA4
+[PASS] thanks: есть слот для тега GA4
+[PASS] privacy: есть слот для тега GA4
+[PASS] 404: есть слот для тега GA4
+[PASS] docs/events.md описывает все обязательные события
+[PASS] фирменный цвет #7A4A2A используется
+[PASS] фирменный цвет #F6EFE6 используется
+[PASS] фирменный цвет #24211F используется
+[PASS] подключены Unbounded и Inter
+[PASS] в CSS есть медиа-запросы
+[PASS] заданы цели нажатия 44px
+[PASS] в README есть адрес .vercel.app
+[PASS] в README есть раздел «Пробелы»
+[PASS] в README есть две финальные строки (ТЗ 11)
+[PASS] есть снимок Lighthouse в screens/lighthouse/
+[PASS] в журнале запросов 17 записей
+[PASS] в журнале указан инструмент и версия
+[PASS] коммитов в истории: 69
+[PASS] в data.js позиций меню: 24 (нужно 20)
+[PASS] в data.js сортов зерна: 6 (нужно 6)
+[PASS] в data.js преподавателей: 3 (нужно 3)
+[PASS] в data.js вопросов FAQ: 5 (нужно 5)
+[PASS] в data.js нет TODO(заказчик)
+
+Итого: PASS 552, FAIL 0, WARN 0. Штраф 0 (отсутствующая страница = 6).
+Блок A рубрики: 30 из 30 (30 минус 1,5 за каждый штрафной пункт). PASS-строки: ключ -v.
