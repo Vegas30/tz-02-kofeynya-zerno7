@@ -60,14 +60,24 @@ CSS в `<head>`: `tokens.css` → `base.css` → `components.css` → `pages.css
 
 Каждая страница: `lang="ru"`, `charset`, `viewport`, уникальные `title` и `description`, `og:title`, `og:description`, `og:image` (1200×630), favicon, `preconnect` и ссылка на Google Fonts (Unbounded, Inter, `display=swap`).
 
-Для тега GA4 (этап 2) в `<head>` оставляется парное место:
+Для тега GA4 (этап 2) в `<head>` каждой из 9 страниц, включая `404.html`, используется одинаковый слот:
 
 ```html
 <!-- ga4:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LTMC08YED3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  /* Ставит команды тега Google в очередь до загрузки библиотеки. */
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-LTMC08YED3');
+</script>
 <!-- ga4:end -->
 ```
 
-В будущем между метками вставляется тег `gtag.js` с идентификатором `G-…` (ТЗ 4.1, требуется на всех страницах, включая 404). Идентификатора пока нет, **придумывать его нельзя**.
+Пользователь подтвердил этот ID веб-потока 23 декабря 2026 года (D4). Это прямое подключение тега Google, не контейнер GTM: `gtm.js` и ID `GTM-…` не используются. На каждой загрузке страницы ровно один `config`; отдельный ручной `page_view` не отправляется, чтобы не дублировать автоматический просмотр.
+
+Защищённый `js/data.js` не изменяется: его `analytics.measurementId: null` остаётся исходной заготовкой, не читается кодом аналитики и не является признаком отключения GA4. Рабочий ID задан в HTML-слотах и указан в README. При смене потока нужно синхронно заменить ID в 9 слотах и в проверке `tools/test_analytics.js`; тесты контролируют единообразие. Очередь `dataLayer` сама по себе не доказывает доставку: после публикации необходима повторная проверка Tag Assistant и Realtime/DebugView.
 
 ## 5. Шапка и подвал (решение ADR-1)
 
@@ -81,7 +91,7 @@ CSS в `<head>`: `tokens.css` → `base.css` → `components.css` → `pages.css
 
 **Решение: копировать.** Девять страниц это мало, а `tools/check.py` сравнивает шапки и подвалы и показывает расхождения. Отличается только `aria-current="page"`.
 
-Шапка (по Приложению А): логотип-ссылка на главную, меню («Курсы», «Меню», «Зерно», «Контакты»), телефон (`contact_click`), кнопка «Записаться»; на узком экране кнопка-бургер (`aria-expanded`, не меньше 44×44 px). Подвал: адрес, соцсети (`social_click`), ссылка на `privacy.html`.
+Шапка (по Приложению А): логотип-ссылка на главную, меню («Курсы», «Меню», «Зерно», «Контакты»), телефон (`contact_click`), кнопка «Записаться»; на узком экране кнопка-бургер (`aria-expanded`, не меньше 44×44 px). Подвал: адрес, Instagram/VK (`social_click`), Telegram (`messenger_click`, `messenger=telegram`), ссылка на `privacy.html`.
 
 ## 6. JS-слой
 
@@ -89,7 +99,7 @@ CSS в `<head>`: `tokens.css` → `base.css` → `components.css` → `pages.css
 
 ТЗ 4.3: все вызовы `gtag('event', …)` находятся в одном файле `js/analytics.js`. Файл делает четыре вещи, каждая в своей функции:
 
-1. **Заглушка `gtag`.** `window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }`. Пока настоящего тега нет, события копятся в `dataLayer`; когда вставят тег GA4, они пойдут в аналитику без изменений кода.
+1. **Буфер команд `gtag`.** `window.dataLayer = window.dataLayer || []; function gtag() { window.dataLayer.push(arguments); }`. Используется та же очередь, что у тега в `<head>`. Команды до загрузки библиотеки остаются в памяти текущей страницы; подключённый тег обрабатывает их для ресурса из `config`. Наличие команды в очереди не доказывает её получение Google.
 2. **Сбор UTM.** При загрузке любой страницы читает `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` из адреса и сохраняет в `sessionStorage` (ТЗ 6.3), чтобы метки не терялись при переходах по сайту. Если метки в адресе нет, ничего не перезаписывает.
 3. **`Z7.track(name, params)`.** Вызывает `gtag('event', name, params)`. Её вызывают другие скрипты (`quiz.js`, `form.js` и др.), потому что сами они `gtag` не трогают.
 4. **Разбор `data-event`.** Один обработчик клика на документе: если у нажатого элемента (или его родителя) есть `data-event`, собирает параметры из остальных `data-*` и вызывает `Z7.track`.

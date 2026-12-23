@@ -22,11 +22,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
   <!-- ga4:start -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=G-LTMC08YED3"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LTMC08YED3"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
+    /* Ставит команды тега Google в очередь до загрузки библиотеки. */
+    function gtag() { window.dataLayer.push(arguments); }
     gtag('js', new Date());
+    gtag('config', 'G-LTMC08YED3');
   </script>
   <!-- ga4:end -->
   <link rel="stylesheet" href="css/tokens.css">
@@ -309,7 +311,7 @@
           <ul class="site-footer__list">
             <li><a class="site-footer__link" href="https://www.instagram.com/zerno7.coffee/" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a></li>
             <li><a class="site-footer__link" href="https://vk.com/zerno7_coffee" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a></li>
-            <li><a class="site-footer__link" href="https://t.me/zerno7coffee" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a></li>
+            <li><a class="site-footer__link" href="https://t.me/zerno7coffee" target="_blank" rel="noopener noreferrer" data-event="messenger_click" data-messenger="telegram">Telegram</a></li>
           </ul>
         </div>
       </div>
