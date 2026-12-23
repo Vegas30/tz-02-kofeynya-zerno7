@@ -19,11 +19,15 @@ tags: [analytics, events, zerno7]
 - `node --test tools/test_analytics.js`: 6 тестов, 6 PASS, 0 FAIL. Проверены настоящий inline-код тега, порядок `js` → `config` → событие, все 12 ссылок мессенджеров (прямой клик и клик по дочернему элементу), 20 ссылок Instagram/VK, разрешённые параметры, недоступный `sessionStorage` и сохранение четырёх UTM. Тесты выполняются в Node VM без Google; они проверяют очередь и делегат, а не сеть или приём событий ресурсом.
 - Полный локальный вывод тестов и валидатора: [screens/analytics/ga4-2026-12-23.txt](../screens/analytics/ga4-2026-12-23.txt). После публикации исправлений нужно повторить проверку ниже. Новые браузерная проверка, Lighthouse и настройка ресурса GA4 исполнителем не выполнялись; доступ Viewer и настройка ключевых событий не подтверждены.
 
+## Локальная проверка этапа 3
+
+23 декабря 2026 года исправлен D2 и подготовлен приёмник. `tools/test_leads.js` исполняет настоящие `form.js`/`analytics.js` и `Code.gs` с заменителями сервисов: проверяются все четыре типа `form_error`, отсутствие `generate_lead` в демо и при ошибке/повторе, единственный лид после `ok: true`, состав параметров без PII и ограничение `lead_source` 100 символами. Это проверка очереди, не доставки в GA4. Полный финальный лог — [screens/leads/receiver-2026-12-23.txt](../screens/leads/receiver-2026-12-23.txt), облачные испытания — [leads-receiver.md](leads-receiver.md).
+
 ## Программируемые события (14)
 
 | № | Событие | Тип | Где отправляется (файл и строка) | Параметры и примеры значений | Как |
 |---|---|---|---|---|---|
-| 7 | `generate_lead` (ключевое) | рекоменд. | `js/form.js:178` (диспетчер `js/analytics.js:61`); открытый дефект D2 в демо-ветке, см. README | `lead_course`: `"latte_art"`, `lead_source`: `"direct"` | `Z7.track` |
+| 7 | `generate_lead` (ключевое) | рекоменд. | `js/form.js:232` (диспетчер `js/analytics.js:61`); только после ответа реального приёмника `ok: true`, не в демо-режиме | `lead_course`: `"latte_art"`, `lead_source`: `"direct"` | `Z7.track` |
 | 8 | `cta_click` | своё | `index.html:60,79,275`, `beans.html:60,231`, `latte-guide.html:60,161`; в остальных шапках `:60`, в `404.html:77`; `js/courses.js:58`, `js/quiz.js:174` | `button_name`: `"hero_trial"`, `page_section`: `"hero"` | `data-event` |
 | 9 | `view_course` | своё | `index.html:98,113,128,143`, `courses.html:78,97,113,129` | `course_name`: `"barista_basic"` | `data-event` |
 | 10 | `select_course_date` | своё | `js/courses.js:48` | `course_name`: `"barista_basic"`, `start_date`: `"2026-12-01"` | `data-event` |
@@ -34,7 +38,7 @@ tags: [analytics, events, zerno7]
 | 15 | `contact_click` (ключевое) | своё | `index.html:59,293–294` (также шапка/подвал всех страниц), `menu.html:195`, `contacts.html:163,169`, `thanks.html:100`, `privacy.html:101,105,146` | `contact_type`: `"phone"` / `"email"` | `data-event` |
 | 16 | `messenger_click` (ключевое) | своё | `contacts.html:184,185,214`, `index.html:303`, `courses.html:227`, `menu.html:229`, `beans.html:259`, `latte-guide.html:189`, `thanks.html:113,142`, `privacy.html:176`, `404.html:129` | `messenger`: `"telegram"` / `"whatsapp"` | `data-event` |
 | 17 | `social_click` | своё | `index.html:301–302` (Instagram/VK в подвале всех страниц), `thanks.html:111–112,140–141`; Telegram относится к `messenger_click` | `network`: `"instagram"` / `"vk"`, `page_section`: `"footer"` / `"thanks"` | `data-event` |
-| 18 | `form_error` | своё | `js/form.js:195,255` (диспетчер `js/analytics.js:61`) | `field_name`: `"phone"`, `error_type`: `"format"` | `Z7.track` |
+| 18 | `form_error` | своё | `js/form.js:249,317` (диспетчер `js/analytics.js:61`); клиент: `empty`/`format`/`consent`, сеть/приёмник: `server` | `field_name`: `"phone"`, `error_type`: `"format"` | `Z7.track` |
 | 19 | `map_open` (по выбору) | своё | `menu.html:196` | `map_service`: `"yandex"` | `data-event` |
 | 20 | `gallery_view` (по выбору) | своё | `index.html:225,232,239,246,253,260` | `photo_index`: `"1"` | `data-event` |
 

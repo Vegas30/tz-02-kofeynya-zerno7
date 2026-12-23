@@ -10,6 +10,7 @@ function readUtmValue(key, fallback) {
   } catch (err) {
     saved = "";
   }
+  saved = saved.trim();
   return (saved || fallback).slice(0, 200);
 }
 
@@ -22,10 +23,13 @@ function syncUtmFields(form) {
     utm_content: readUtmValue("utm_content", "not_set")
   };
 
-  form.elements.utm_source.value = utm.utm_source;
-  form.elements.utm_medium.value = utm.utm_medium;
-  form.elements.utm_campaign.value = utm.utm_campaign;
-  form.elements.utm_content.value = utm.utm_content;
+  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var i;
+  for (i = 0; i < keys.length; i += 1) {
+    if (form.elements[keys[i]]) {
+      form.elements[keys[i]].value = utm[keys[i]];
+    }
+  }
   return utm;
 }
 
@@ -103,7 +107,7 @@ function applyUrlSelection(courseSelect, monthSelect, noteEl) {
 /* Показывает или очищает сообщение об ошибке конкретного поля */
 function setFieldError(form, fieldName, message) {
   var wrap = form.querySelector('[data-field-wrap="' + fieldName + '"]');
-  var errEl = form.querySelector("#error-" + fieldName);
+  var errEl = form.querySelector("#error-" + fieldName.replace(/_/g, "-"));
   var input = form.elements[fieldName];
 
   if (wrap) {
@@ -121,30 +125,65 @@ function setFieldError(form, fieldName, message) {
   }
 }
 
+/* Приводит российский номер к +7; убирает только допустимые разделители, не буквы. */
+function normalizePhone(raw) {
+  var phone = String(raw || "").trim().replace(/[\s()-]/g, "");
+  if (/^[78]\d{10}$/.test(phone)) {
+    return "+7" + phone.slice(1);
+  }
+  if (/^\d{10}$/.test(phone)) {
+    return "+7" + phone;
+  }
+  return phone;
+}
+
+/* Проверяет код по исходному списку data.js, а не по произвольному значению из формы. */
+function isAllowedSelection(value, items) {
+  var i;
+  if (!items) {
+    return false;
+  }
+  for (i = 0; i < items.length; i += 1) {
+    if (items[i].id === value) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /* Проверяет поля формы на клиенте и возвращает список ошибок */
 function validateForm(form) {
   var errors = [];
   var nameVal = form.elements.name.value.trim();
   var phoneVal = form.elements.phone.value.trim();
-  var phoneClean = phoneVal.replace(/[\s()-]/g, "");
+  var phoneClean = normalizePhone(phoneVal);
   var emailVal = form.elements.email.value.trim();
+  var course = form.elements.course.value;
+  var month = form.elements.start_month.value;
+  var data = window.ZERNO || {};
 
   if (!nameVal) {
     errors.push({ field: "name", type: "empty", text: "Укажите ваше имя." });
-  } else if (nameVal.length < 2 || nameVal.length > 60) {
+  } else if (form.elements.name.value.length > 200 || nameVal.length < 2 || nameVal.length > 60) {
     errors.push({ field: "name", type: "format", text: "Имя должно содержать от 2 до 60 символов." });
   }
 
   if (!phoneVal) {
     errors.push({ field: "phone", type: "empty", text: "Укажите номер телефона." });
-  } else if (phoneVal.length > 200 || !/^\+7\d{10}$/.test(phoneClean)) {
+  } else if (form.elements.phone.value.length > 200 || !/^\+7\d{10}$/.test(phoneClean)) {
     errors.push({ field: "phone", type: "format", text: "Введите телефон в формате +7 и 10 цифр." });
   }
 
-  if (emailVal && (emailVal.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal))) {
+  if (form.elements.email.value.length > 200 || (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal))) {
     errors.push({ field: "email", type: "format", text: "Проверьте формат e-mail." });
   }
 
+  if (!course || !isAllowedSelection(course, data.courses)) {
+    errors.push({ field: "course", type: course ? "format" : "empty", text: "Выберите курс из списка." });
+  }
+  if (!month || !isAllowedSelection(month, data.startMonths)) {
+    errors.push({ field: "start_month", type: month ? "format" : "empty", text: "Выберите месяц старта из списка." });
+  }
   if (!form.elements.consent.checked) {
     errors.push({ field: "consent", type: "consent", text: "Отметьте согласие на обработку данных." });
   }
@@ -152,16 +191,28 @@ function validateForm(form) {
   return errors;
 }
 
-/* Собирает объект заявки для отправки в приёмник */
-function buildPayload(form) {
-  var requestId = createRequestId().slice(0, 200);
-  var utm = syncUtmFields(form);
+/* Сравнивает отправляемые данные без номера и флажка согласия, который в JSON не входит. */
+function isSameLeadData(first, second) {
+  var keys = ["name", "phone", "email", "course", "start_month", "utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var i;
+  if (!first || !second) {
+    return false;
+  }
+  for (i = 0; i < keys.length; i += 1) {
+    if (first[keys[i]] !== second[keys[i]]) {
+      return false;
+    }
+  }
+  return true;
+}
 
-  form.elements.request_id.value = requestId;
-  return {
-    request_id: requestId,
+/* Собирает заявку; неизменённые данные после ошибки получают прежний request_id. */
+function buildPayload(form, previousPayload) {
+  var utm = syncUtmFields(form);
+  var payload = {
+    request_id: "",
     name: form.elements.name.value.trim().slice(0, 200),
-    phone: form.elements.phone.value.trim().slice(0, 200),
+    phone: normalizePhone(form.elements.phone.value),
     email: form.elements.email.value.trim().slice(0, 200),
     course: form.elements.course.value.slice(0, 200),
     start_month: form.elements.start_month.value.slice(0, 200),
@@ -170,6 +221,9 @@ function buildPayload(form) {
     utm_campaign: utm.utm_campaign,
     utm_content: utm.utm_content
   };
+  payload.request_id = isSameLeadData(payload, previousPayload) ? previousPayload.request_id : createRequestId();
+  form.elements.request_id.value = payload.request_id;
+  return payload;
 }
 
 /* Завершает успешную отправку: шлёт generate_lead и ведёт на thanks.html */
@@ -177,7 +231,7 @@ function finishLeadSuccess(payload) {
   if (window.Z7 && window.Z7.track) {
     window.Z7.track("generate_lead", {
       lead_course: payload.course || "not_set",
-      lead_source: payload.utm_source
+      lead_source: payload.utm_source.slice(0, 100)
     });
   }
   window.location.href = "thanks.html?request_id=" + encodeURIComponent(payload.request_id);
@@ -202,7 +256,9 @@ function initLeadForm() {
   var submitBtn = document.getElementById("lead-submit");
   var statusEl = document.getElementById("lead-form-status");
   var noteEl = document.getElementById("selected-intake-note");
-  var fields = ["name", "phone", "email", "consent"];
+  var fields = ["name", "phone", "email", "course", "start_month", "consent"];
+  var isSubmitting = false;
+  var previousPayload = null;
   var i;
 
   if (!form) {
@@ -220,12 +276,15 @@ function initLeadForm() {
     (function (fieldName) {
       var input = form.elements[fieldName];
       if (input) {
-        input.addEventListener(fieldName === "consent" ? "change" : "input", function () {
+        /* Очищает только ошибку; номер определяется по данным при следующей отправке. */
+        var onEdit = function () {
           setFieldError(form, fieldName, "");
           if (statusEl) {
             statusEl.textContent = "";
           }
-        });
+        };
+        input.addEventListener("input", onEdit);
+        input.addEventListener("change", onEdit);
       }
     })(fields[i]);
   }
@@ -236,6 +295,9 @@ function initLeadForm() {
     var endpoint;
 
     event.preventDefault();
+    if (isSubmitting) {
+      return;
+    }
     for (i = 0; i < fields.length; i += 1) {
       setFieldError(form, fields[i], "");
     }
@@ -257,18 +319,20 @@ function initLeadForm() {
       return;
     }
 
-    payload = buildPayload(form);
     endpoint = window.ZERNO && window.ZERNO.form ? window.ZERNO.form.endpoint : null;
-    if (submitBtn) {
-      submitBtn.disabled = true;
-    }
-
     if (!endpoint) {
-      console.warn("демо-режим: заявка никуда не отправлена", payload);
-      finishLeadSuccess(payload);
+      if (statusEl) {
+        statusEl.textContent = "Демо-режим: данные проверены, заявка не отправлена";
+      }
       return;
     }
 
+    payload = buildPayload(form, previousPayload);
+    previousPayload = payload;
+    isSubmitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+    }
     fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -280,14 +344,29 @@ function initLeadForm() {
       return response.json();
     }).then(function (data) {
       if (data && data.ok === true) {
+        form.elements.request_id.value = "";
+        previousPayload = null;
         finishLeadSuccess(payload);
       } else {
+        isSubmitting = false;
+        if (data && fields.indexOf(data.field_name) !== -1) {
+          setFieldError(form, data.field_name, data.error || "Проверьте значение поля.");
+          form.elements[data.field_name].focus();
+        }
         handleServerError(submitBtn, statusEl, data && data.error ? data.error : "");
       }
     }).catch(function () {
+      isSubmitting = false;
       handleServerError(submitBtn, statusEl, "");
     });
   });
+  /* Разрешает отправку только после установки обработчика; без JS кнопка выключена. */
+  if (submitBtn) {
+    submitBtn.disabled = false;
+  }
+  if (statusEl) {
+    statusEl.textContent = "";
+  }
 }
 
 document.addEventListener("DOMContentLoaded", initLeadForm);
