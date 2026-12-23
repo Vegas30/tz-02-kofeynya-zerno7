@@ -346,7 +346,26 @@
   margin-bottom: 0;
 }
 
-.cta-band .btn--primary:focus-visible {
+.cta-band__map {
+  margin: 8px 0 0;
+}
+
+.cta-band__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-on-dark);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.cta-band__link:hover,
+.cta-band__link:focus-visible {
+  color: var(--color-white);
+}
+
+.cta-band .btn--primary:focus-visible,
+.cta-band__link:focus-visible {
   outline-color: var(--color-cream);
 }
 

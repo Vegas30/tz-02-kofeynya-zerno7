@@ -46,9 +46,9 @@ window.ZERNO = {
   /* Instagram-аккаунт назван в ТЗ (раздел 7, zerno7_coffee). Остальные адреса заменятся ссылками на реальные
      страницы, когда они появятся на этапе 4 ТЗ. */
   social: [
-    { id: "instagram", title: "Instagram", url: "https://www.instagram.com/zerno7_coffee/" },
+    { id: "instagram", title: "Instagram", url: "https://www.instagram.com/zerno7.coffee/" },
     { id: "vk",        title: "ВКонтакте", url: "https://vk.com/zerno7_coffee" },
-    { id: "telegram",  title: "Telegram",  url: "https://t.me/zerno7_coffee" }
+    { id: "telegram",  title: "Telegram",  url: "https://t.me/zerno7coffee" }
   ],
 
   courses: [
