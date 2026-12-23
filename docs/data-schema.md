@@ -28,7 +28,7 @@ tags: [data, analytics, zerno7]
 | `faq[]` | `{q, a}` | 5 вопросов | |
 | `promo.latteArt` | `{code: "LATTE10", courseId}` | ТЗ | размер скидки не называть |
 | `form` | `{endpoint}` | этап 3 | `null` = демо-режим |
-| `analytics` | `{measurementId}` | этап 2 | `null` пока нет ресурса GA4 |
+| `analytics` | `{measurementId}` | исходная заготовка этапа 2 | В защищённом `data.js` остаётся `null`; не управляет тегом. Подтверждённый ID находится в HTML-слотах, см. D4 и [architecture.md](architecture.md#4-содержимое-head) |
 | `quiz` | `{tieBreak[], questions[{id, text, answers[{text, points{course: n}}]}]}` | [quiz.md](quiz.md) | |
 
 Правила:
@@ -84,7 +84,7 @@ tags: [data, analytics, zerno7]
 | 14 | `promo_copy` | своё | копирование промокода | `promo_code` | `data-event` |
 | 15 | `contact_click` (ключевое) | своё | клик по телефону или e-mail | `contact_type` | `data-event` |
 | 16 | `messenger_click` (ключевое) | своё | клик Telegram или WhatsApp | `messenger` | `data-event` |
-| 17 | `social_click` | своё | клик по иконке соцсети в подвале или на `thanks.html` | `network`, `page_section` | `data-event` |
+| 17 | `social_click` | своё | клик Instagram/VK в подвале или на `thanks.html`; Telegram — `messenger_click` по D4 | `network`, `page_section` | `data-event` |
 | 18 | `form_error` | своё | форма не отправлена из-за ошибки поля | `field_name`, `error_type` | `Z7.track` в `form.js` |
 | 19 | `map_open` (по выбору) | своё | клик по ссылке на карту | `map_service` | `data-event` |
 | 20 | `gallery_view` (по выбору) | своё | открытие фото в галерее | `photo_index` | `data-event` |
