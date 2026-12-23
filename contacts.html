@@ -83,11 +83,11 @@
       <div class="container">
         <div class="section__header">
           <h2>Форма заявки</h2>
-          <p class="section__lead">Заполните контакты и при желании выберите программу и месяц старта.</p>
+          <p class="section__lead">Заполните контакты, выберите программу и месяц старта.</p>
         </div>
 
         <div class="lead-form-card">
-          <form class="lead-form" id="lead-form" novalidate>
+          <form class="lead-form" id="lead-form" method="post" novalidate>
             <input type="hidden" name="request_id" id="lead-request-id" value="">
             <input type="hidden" name="utm_source" id="lead-utm-source" value="direct">
             <input type="hidden" name="utm_medium" id="lead-utm-medium" value="none">
@@ -115,8 +115,8 @@
 
             <div class="form-row-2">
               <div class="form-field" data-field-wrap="course">
-                <label class="form-field__label" for="lead-course">Курс</label>
-                <select class="form-field__select" id="lead-course" name="course">
+                <label class="form-field__label" for="lead-course">Курс *</label>
+                <select class="form-field__select" id="lead-course" name="course" required aria-describedby="error-course">
                   <option value="">Не выбран</option>
                   <option value="barista_basic">Бариста с нуля</option>
                   <option value="latte_art">Латте-арт</option>
@@ -127,8 +127,8 @@
               </div>
 
               <div class="form-field" data-field-wrap="start_month">
-                <label class="form-field__label" for="lead-start-month">Месяц старта</label>
-                <select class="form-field__select" id="lead-start-month" name="start_month">
+                <label class="form-field__label" for="lead-start-month">Месяц старта *</label>
+                <select class="form-field__select" id="lead-start-month" name="start_month" required aria-describedby="error-start-month">
                   <option value="">Не выбран</option>
                   <option value="dec_2026">Декабрь 2026</option>
                   <option value="jan_2027">Январь 2027</option>
@@ -148,10 +148,10 @@
               <p class="form-field__error" id="error-consent" aria-live="polite"></p>
             </div>
 
-            <p class="form-form-status" id="lead-form-status" aria-live="polite"></p>
+            <p class="form-form-status" id="lead-form-status" aria-live="polite">Для работы формы требуется JavaScript. Если кнопка недоступна, обновите страницу или позвоните нам.</p>
 
             <div>
-              <button type="submit" class="btn btn--primary hero__btn-main" id="lead-submit">Отправить заявку</button>
+              <button type="submit" class="btn btn--primary hero__btn-main" id="lead-submit" disabled>Отправить заявку</button>
             </div>
           </form>
         </div>
@@ -249,6 +249,7 @@
   </footer>
 
   <script src="js/data.js" defer></script>
+  <script src="js/form-config.js" defer></script>
   <script src="js/analytics.js" defer></script>
   <script src="js/common.js" defer></script>
   <script src="js/form.js" defer></script>
