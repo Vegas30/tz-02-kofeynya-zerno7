@@ -188,6 +188,12 @@ function browser(options) {
   let counter = 0;
   const context = {
     URLSearchParams: URLSearchParams,
+    // Запускаем резервный переход вручную, без ожидания реальной секунды.
+    setTimeout: function (callback, delay) {
+      state.timer = { callback: callback, delay: delay };
+      return 1;
+    },
+    clearTimeout: function () { state.timer = null; },
     location: { href: "contacts.html", search: options.search || "" },
     crypto: { randomUUID: function () {
       counter += 1;
@@ -421,6 +427,9 @@ for (const phone of ["+7 (900) 207-07-77", "8 (900) 207-07-77", "79002070777", "
     assert.equal(page.requests[0].payload.phone, "+79002070777");
     assert.equal(page.requests[0].init.headers["Content-Type"], "text/plain;charset=utf-8");
     assert.equal(app.rows.length, 2);
+    assert.equal(page.context.location.href, "contacts.html");
+    page.context.dataLayer[0][2].event_callback();
+    assert.equal(page.timer, null);
     assert.ok(page.context.location.href.startsWith("thanks.html?request_id=REQ-"));
     assert.equal(page.elements.request_id.value, "");
     assert.deepEqual(page.events(), [["event", "generate_lead", { lead_course: "barista_basic", lead_source: "direct" }]]);
@@ -520,6 +529,36 @@ test("Форма: согласие, событие без правки и экв
   page.submit();
   await settle();
   assert.equal(page.requests[1].payload.request_id, id);
+});
+
+test("Форма: заблокированный тег не мешает переходу, поздний ответ не повторяет его", async function () {
+  const page = browser({ live: true, search: "?utm_source=instagram" });
+  page.fill();
+  page.submit();
+  await settle();
+  assert.equal(page.timer.delay, 1000);
+  assert.equal(page.context.location.href, "contacts.html");
+  assert.equal(page.events()[0][2].lead_source, "instagram");
+  page.submit();
+  assert.equal(page.requests.length, 1);
+  page.timer.callback();
+  assert.equal(page.context.location.href, "thanks.html?request_id=" + page.requests[0].payload.request_id);
+  page.context.location.href = "index.html";
+  page.context.dataLayer[0][2].event_callback();
+  assert.equal(page.context.location.href, "index.html");
+  assert.equal(page.events().length, 1);
+});
+
+test("Форма: сбой аналитики после ok:true не вызывает ложную ошибку сервера", async function () {
+  const page = browser({ live: true });
+  // Имитируем исключение в обработчике тега.
+  page.context.Z7.track = function () { throw new Error("tag unavailable"); };
+  page.fill();
+  page.submit();
+  await settle();
+  assert.equal(page.timer, null);
+  assert.equal(page.context.location.href, "thanks.html?request_id=" + page.requests[0].payload.request_id);
+  assert.equal(page.requests.length, 1);
 });
 
 test("Форма: два submit во время ожидания создают один POST и один generate_lead", async function () {

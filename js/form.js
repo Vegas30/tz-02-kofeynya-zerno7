@@ -226,15 +226,37 @@ function buildPayload(form, previousPayload) {
   return payload;
 }
 
-/* Завершает успешную отправку: шлёт generate_lead и ведёт на thanks.html */
-function finishLeadSuccess(payload) {
-  if (window.Z7 && window.Z7.track) {
-    window.Z7.track("generate_lead", {
-      lead_course: payload.course || "not_set",
-      lead_source: payload.utm_source.slice(0, 100)
-    });
+/* После подтверждения заявки даём тегу время обработать событие до смены страницы. */
+function finishLeadSuccess(requestId, course, source) {
+  var timer;
+  var opened = false;
+
+  /* Таймер и ответ тега могут сработать по очереди. Переходим только один раз. */
+  function openThanks() {
+    if (opened) {
+      return;
+    }
+    opened = true;
+    window.clearTimeout(timer);
+    window.location.href = "thanks.html?request_id=" + encodeURIComponent(requestId);
   }
-  window.location.href = "thanks.html?request_id=" + encodeURIComponent(payload.request_id);
+
+  /* Если тег заблокирован, посетитель всё равно увидит номер заявки. */
+  timer = window.setTimeout(openThanks, 1000);
+  if (!window.Z7 || !window.Z7.track) {
+    openThanks();
+    return;
+  }
+  try {
+    window.Z7.track("generate_lead", {
+      lead_course: course || "not_set",
+      lead_source: source.slice(0, 100),
+      event_callback: openThanks
+    });
+  } catch (err) {
+    /* Ошибка аналитики не отменяет уже принятую заявку. */
+    openThanks();
+  }
 }
 
 /* Обрабатывает ошибку ответа сервера или сети при отправке заявки */
@@ -346,7 +368,7 @@ function initLeadForm() {
       if (data && data.ok === true) {
         form.elements.request_id.value = "";
         previousPayload = null;
-        finishLeadSuccess(payload);
+        finishLeadSuccess(payload.request_id, payload.course, payload.utm_source);
       } else {
         isSubmitting = false;
         if (data && fields.indexOf(data.field_name) !== -1) {
