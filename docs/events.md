@@ -27,7 +27,7 @@ tags: [analytics, events, zerno7]
 
 | № | Событие | Тип | Где отправляется (файл и строка) | Параметры и примеры значений | Как |
 |---|---|---|---|---|---|
-| 7 | `generate_lead` (ключевое) | рекоменд. | `js/form.js:232` (диспетчер `js/analytics.js:61`); только после ответа реального приёмника `ok: true`, не в демо-режиме | `lead_course`: `"latte_art"`, `lead_source`: `"direct"` | `Z7.track` |
+| 7 | `generate_lead` (ключевое) | рекоменд. | `js/form.js:251` (диспетчер `js/analytics.js:61`); только после ответа реального приёмника `ok: true`, не в демо-режиме | `lead_course`: `"latte_art"`, `lead_source`: `"direct"` | `Z7.track` |
 | 8 | `cta_click` | своё | `index.html:68,87,286`, `courses.html:68`, `menu.html:68`, `beans.html:68,239`, `latte-guide.html:68,169`, `contacts.html:68`, `thanks.html:68`, `privacy.html:68`, `404.html:85`, `js/courses.js:58`, `js/quiz.js:174` | `button_name`: `"hero_trial"`, `page_section`: `"hero"` | `data-event` |
 | 9 | `view_course` | своё | `index.html:106,121,136,151`, `courses.html:86,105,121,137` | `course_name`: `"barista_basic"` | `data-event` |
 | 10 | `select_course_date` | своё | `js/courses.js:48` | `course_name`: `"barista_basic"`, `start_date`: `"2026-12-01"` | `data-event` |
@@ -38,7 +38,7 @@ tags: [analytics, events, zerno7]
 | 15 | `contact_click` (ключевое) | своё | `index.html:67,304,305`, `courses.html:67,225,226`, `menu.html:67,203,227,228`, `beans.html:67,257,258`, `latte-guide.html:67,187,188`, `contacts.html:67,171,177,205,229,230`, `thanks.html:67,108,140,141`, `privacy.html:67,109,113,154,174,175`, `404.html:84,127,128` | `contact_type`: `"phone"` / `"email"` | `data-event` |
 | 16 | `messenger_click` (ключевое) | своё | `index.html:314`, `courses.html:235`, `menu.html:237`, `beans.html:267`, `latte-guide.html:197`, `contacts.html:192,193,239`, `thanks.html:121,150`, `privacy.html:184`, `404.html:137` | `messenger`: `"telegram"` / `"whatsapp"` | `data-event` |
 | 17 | `social_click` | своё | `index.html:312,313`, `courses.html:233,234`, `menu.html:235,236`, `beans.html:265,266`, `latte-guide.html:195,196`, `contacts.html:237,238`, `thanks.html:119,120,148,149`, `privacy.html:182,183`, `404.html:135,136` | `network`: `"instagram"` / `"vk"`, `page_section`: `"footer"` / `"thanks"` | `data-event` |
-| 18 | `form_error` | своё | `js/form.js:249,317` (диспетчер `js/analytics.js:61`); клиент: `empty`/`format`/`consent`, сеть/приёмник: `server` | `field_name`: `"phone"`, `error_type`: `"format"` | `Z7.track` |
+| 18 | `form_error` | своё | `js/form.js:271,339` (диспетчер `js/analytics.js:61`); клиент: `empty`/`format`/`consent`, сеть/приёмник: `server` | `field_name`: `"phone"`, `error_type`: `"format"` | `Z7.track` |
 | 19 | `map_open` (по выбору) | своё | `index.html:283`, `menu.html:204`, `contacts.html:206` | `map_service`: `"yandex"` | `data-event` |
 | 20 | `gallery_view` (по выбору) | своё | `index.html:233,240,247,254,261,268` | `photo_index`: `"1"` | `data-event` |
 
