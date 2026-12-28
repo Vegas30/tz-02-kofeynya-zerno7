@@ -626,3 +626,22 @@ Related: [INDEX.md](INDEX.md), [workflow.md](workflow.md)
 **Что получилось:** результаты пользователя совпали с четырьмя страницами назначения в реестре. Обновлены протокол, план и статус. Проверка меток остаётся открытой.
 
 **Что исправлено вручную:** вручную не изменялось.
+
+## 034
+
+**Дата:** 28 декабря 2026 года. Codex, GPT-6.
+
+**Запрос:**
+
+> | Строка | Ссылка | Результат |
+> | ------ | ------ | --------- |
+> | U-05   | [3XhwP7](https://clck.ru/3XhwP7) | Ведет на страницу Курсы [https://tz-02-kofeynya-zerno7-delta.vercel.app/courses.html?utm_source=vk&utm_medium=social&utm_campaign=barista_dec_2026&utm_content=post_01&clckid=13558098](https://tz-02-kofeynya-zerno7-delta.vercel.app/courses.html?utm_source=vk\&utm_medium=social\&utm_campaign=barista_dec_2026\&utm_content=post_01\&clckid=13558098) |
+> | U-06   | [3XhwQi](https://clck.ru/3XhwQi) | Ведет на страницу Курсы [https://tz-02-kofeynya-zerno7-delta.vercel.app/courses.html?utm_source=vk&utm_medium=social&utm_campaign=barista_dec_2026&utm_content=market_card&clckid=f79b12bb](https://tz-02-kofeynya-zerno7-delta.vercel.app/courses.html?utm_source=vk\&utm_medium=social\&utm_campaign=barista_dec_2026\&utm_content=market_card\&clckid=f79b12bb) |
+> | U-07   | [3Xhut9](https://clck.ru/3Xhut9) | Ведет на главную страницу [https://tz-02-kofeynya-zerno7-delta.vercel.app/index.html?utm_source=telegram&utm_medium=social&utm_campaign=barista_dec_2026&utm_content=post_01&clckid=55a74006](https://tz-02-kofeynya-zerno7-delta.vercel.app/index.html?utm_source=telegram\&utm_medium=social\&utm_campaign=barista_dec_2026\&utm_content=post_01\&clckid=55a74006) |
+> | U-08   | [3Xhw2w](https://clck.ru/3Xhw2w) | Ведет на главную страницу [https://tz-02-kofeynya-zerno7-delta.vercel.app/index.html?utm_source=telegram&utm_medium=social&utm_campaign=barista_dec_2026&utm_content=district_chat&clckid=253e821a](https://tz-02-kofeynya-zerno7-delta.vercel.app/index.html?utm_source=telegram\&utm_medium=social\&utm_campaign=barista_dec_2026\&utm_content=district_chat\&clckid=253e821a) |
+>
+> проверил короткие ссылки
+
+**Что получилось:** в присланных адресах U-05–U-08 проверены страницы и все 16 значений UTM по CSV. Совпадение полное, дополнительно присутствует clckid. Снимки адресной строки пока не получены.
+
+**Что исправлено вручную:** вручную не изменялось.
